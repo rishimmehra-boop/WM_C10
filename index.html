@@ -1,0 +1,1178 @@
+<title>Portfolio Revision Companion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a private-bank "vault" hero with a live guilloché engraving, then a sticky ledger-tab nav that switches between study rooms. */
+:root{
+  --paper:#F2F5F3; --card:#FFFFFF; --ink:#10231C; --muted:#56685F; --line:#D2DCD6; --soft:#E6EEEA;
+  --vault:#0E3A2D; --vault-2:#0A2C22; --on-vault:#EEF4F0; --on-vault-muted:#A9C2B6;
+  --brass:#A9741F; --brass-ink:#7A520F; --brass-soft:#F3E7CF;
+  --ok:#2C7A4B; --ok-soft:#DDF0E3; --warn:#A8690F; --warn-soft:#F8EBCF; --bad:#B23A3A; --bad-soft:#F7DEDC; --info:#2D5F86; --info-soft:#DDE9F3;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0B1411; --card:#111D19; --ink:#E4EDE8; --muted:#93A69D; --line:#22352D; --soft:#16251F;
+  --vault:#0B3226; --vault-2:#07241B; --on-vault:#EEF4F0; --on-vault-muted:#A0BBAE;
+  --brass:#D9A84E; --brass-ink:#E8C27A; --brass-soft:#2E2512;
+  --ok:#5BBF83; --ok-soft:#14301F; --warn:#E0A64A; --warn-soft:#33270F; --bad:#EE7B73; --bad-soft:#3A1816; --info:#7DB2DC; --info-soft:#132838;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B1411; --card:#111D19; --ink:#E4EDE8; --muted:#93A69D; --line:#22352D; --soft:#16251F;
+  --vault:#0B3226; --vault-2:#07241B; --on-vault:#EEF4F0; --on-vault-muted:#A0BBAE;
+  --brass:#D9A84E; --brass-ink:#E8C27A; --brass-soft:#2E2512;
+  --ok:#5BBF83; --ok-soft:#14301F; --warn:#E0A64A; --warn-soft:#33270F; --bad:#EE7B73; --bad-soft:#3A1816; --info:#7DB2DC; --info-soft:#132838;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--vault-2)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+a{color:var(--brass-ink)}
+
+/* HERO */
+.hero{background:radial-gradient(120% 140% at 85% 10%,var(--vault) 0%,var(--vault-2) 70%);color:var(--on-vault);position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;padding-block:44px 34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.hero .eyebrow{color:#E2B762}
+.book{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.2vw,58px);letter-spacing:-.02em;line-height:1.02;margin-top:10px}
+.book span{display:block;color:#E2B762;font-weight:500}
+.chap{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.chap .n{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--vault-2);background:#E2B762;width:64px;height:64px;display:grid;place-items:center;border-radius:50%}
+.chap h2{font-size:22px;font-weight:700}
+.chap p{color:var(--on-vault-muted);font-size:14px}
+.hero-card{background:rgba(5,25,18,.55);border:1px solid rgba(226,183,98,.35);border-radius:14px;padding:18px;backdrop-filter:blur(6px)}
+.hero-card .row{display:flex;align-items:center;gap:16px}
+.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:#E2B762;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring text{fill:var(--on-vault);font-family:var(--f-mono);font-size:18px}
+.hero-card small{color:var(--on-vault-muted);display:block}
+.hero-card .k{font-family:var(--f-display);font-size:18px;font-weight:700}
+.ai-pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--on-vault)}
+.dot{width:8px;height:8px;border-radius:50%;background:#E2B762}
+.dot.on{background:#6FD39A;box-shadow:0 0 0 4px rgba(111,211,154,.2)}
+.dot.off{background:#C9A4A0}
+.targets{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.targets span{font-size:12.5px;border:1px solid rgba(226,183,98,.4);color:var(--on-vault);padding:4px 10px;border-radius:99px}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--vault-2);border-bottom:1px solid rgba(226,183,98,.25)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:0}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--on-vault-muted);font-size:14px;font-weight:500;padding:13px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--on-vault)}
+.nav a[aria-current="page"]{color:#fff;border-bottom-color:#E2B762}
+.nav a .t{font-family:var(--f-mono);font-size:11px;color:#E2B762;margin-right:6px}
+
+main .wrap{padding-block:34px 70px}
+.view{display:grid;gap:26px}
+.vhead{display:grid;gap:8px;max-width:760px}
+.vhead h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.015em}
+.vhead p{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--brass)}
+.btn.primary{background:var(--vault);color:var(--on-vault);border-color:var(--vault)}
+.btn.primary:hover{background:var(--vault-2)}
+.btn.brass{background:var(--brass);color:#fff;border-color:var(--brass)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--brass);color:var(--brass-ink)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:var(--soft);color:var(--muted)}
+
+/* OVERVIEW */
+.dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.dim{padding:22px 20px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;text-decoration:none;color:inherit;position:relative}
+.dim:last-child{border-right:0}
+.dim:hover{background:var(--soft)}
+.dim .step{font-family:var(--f-mono);font-size:12px;color:var(--brass-ink)}
+.dim h3{font-size:20px}
+.dim ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.dim .bar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden}
+.dim .bar i{display:block;height:100%;background:var(--brass);width:0;transition:width .5s}
+.flow-arrow{position:absolute;right:-11px;top:26px;width:20px;height:20px;background:var(--card);border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--brass-ink);z-index:1}
+.kyc-vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.kyc-vs div{padding:18px}
+.kyc-vs div:first-child{background:var(--soft)}
+.kyc-vs div:last-child{background:var(--brass-soft)}
+.kyc-vs h4{font-size:16px;margin-bottom:6px}
+.quote{font-family:var(--f-display);font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.3;border-left:4px solid var(--brass);padding-left:18px}
+.quote small{display:block;font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:8px}
+
+/* LEARN */
+.learn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);display:grid;gap:2px;font-size:13.5px;max-height:calc(100vh - 90px);overflow:auto}
+.toc a{text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;display:flex;gap:8px;align-items:baseline}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.d{color:var(--ink);font-weight:600;margin-top:8px}
+.toc a .ck{margin-left:auto;color:var(--ok);font-size:12px}
+.toc a .mono{font-size:11.5px;color:var(--brass-ink)}
+.sec{scroll-margin-top:80px;display:grid;gap:12px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.sec + .sec{padding-top:26px}
+.sec .h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sec .h .mono{color:var(--brass-ink);font-size:13px}
+.sec h3{font-size:23px}
+.sec.dimhead h3{font-size:30px;font-weight:800}
+.prose{display:grid;gap:10px;max-width:72ch}
+.prose ul,.prose ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.formula{font-family:var(--f-mono);background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:10px 14px;display:inline-block;font-size:14px}
+.callout{background:var(--brass-soft);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.illus{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card);display:grid;gap:6px;font-size:14.5px}
+.illus b.t{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-ink)}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.done-btn[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+
+/* REPORT CARD */
+.rc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+.form{display:grid;gap:12px}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field select{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:8px 10px;font-family:var(--f-mono);font-size:14px;width:100%}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet-head h3{font-size:20px}
+.gpa{display:flex;gap:6px}
+.gpa span{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border-radius:5px}
+.subj{display:grid;grid-template-columns:minmax(0,1.3fr) 120px minmax(0,1fr) 120px;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:center}
+.subj:last-child{border-bottom:0}
+.subj h4{font-size:16px}
+.subj .what{font-size:12.5px;color:var(--muted)}
+.subj .val{font-family:var(--f-mono);font-size:20px;font-weight:500}
+.subj .rng{font-size:12.5px;color:var(--muted)}
+.gauge{height:6px;border-radius:6px;background:var(--soft);position:relative;margin-top:6px;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.grade{justify-self:start;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:4px 10px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+.g-ok{background:var(--ok-soft);color:var(--ok)}.g-warn{background:var(--warn-soft);color:var(--warn)}.g-bad{background:var(--bad-soft);color:var(--bad)}.g-info{background:var(--info-soft);color:var(--info)}
+.fill-ok{background:var(--ok)}.fill-warn{background:var(--warn)}.fill-bad{background:var(--bad)}
+.plan{display:grid;gap:10px;padding:18px 20px;border-top:1px solid var(--line)}
+.plan ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.surplus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:12px 14px}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat b{font-family:var(--f-mono);font-size:20px;font-weight:500}
+
+/* RECKONER */
+.heat{border-collapse:separate;border-spacing:2px;font-family:var(--f-mono);font-size:12.5px;width:auto}
+.heat th,.heat td{border:0;padding:6px 7px;text-align:center;border-radius:4px}
+.heat th{background:transparent;color:var(--muted);font-weight:500}
+.heat td{cursor:pointer;color:var(--ink)}
+.heat td.sel{outline:2px solid var(--ink);outline-offset:-1px;font-weight:700}
+.heat td.hl{box-shadow:inset 0 0 0 1px var(--brass)}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+
+/* MATRICES */
+.om{border-collapse:separate;border-spacing:3px;width:auto}
+.om th,.om td{border:0;border-radius:6px;text-align:center;padding:0}
+.om th{background:transparent;font-size:12.5px;color:var(--muted);padding:6px}
+.om td button{width:74px;height:58px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;font-family:var(--f-display);font-size:18px;font-weight:700;position:relative}
+.om td button sub{font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted)}
+.om td button:hover,.om td button.sel{border-color:var(--brass);background:var(--brass-soft)}
+.om td button.diag{background:var(--soft)}
+.tpm{display:grid;grid-template-columns:90px repeat(3,minmax(0,1fr));gap:6px}
+.tpm .hd{font-size:12.5px;color:var(--muted);display:grid;place-items:center;text-align:center}
+.tpm button{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 8px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.tpm button b{font-family:var(--f-display);font-size:18px}
+.tpm button small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.tpm button.sel{border-color:var(--brass);background:var(--brass-soft)}
+.goal-list{display:grid;gap:8px}
+.goal{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.goal .o{font-family:var(--f-mono);font-size:12px;color:var(--brass-ink)}
+
+/* RISK */
+.risk-band{display:grid;grid-template-columns:24fr 24fr 24fr 48fr;border-radius:8px;overflow:hidden;font-size:12.5px;text-align:center}
+.risk-band div{padding:10px 4px;color:#fff}
+.slider{width:100%;accent-color:var(--brass)}
+
+/* PRACTICE */
+.mcq{display:grid;gap:10px}
+.mcq .q{font-weight:600}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--brass)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.expl{font-size:14px;color:var(--muted);border-left:3px solid var(--brass);padding-left:12px}
+.score-strip{display:flex;gap:4px;flex-wrap:wrap}
+.score-strip i{width:22px;height:8px;border-radius:3px;background:var(--soft)}
+.score-strip i.r{background:var(--ok)}.score-strip i.w{background:var(--bad)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px;resize:vertical}
+
+/* TUTOR */
+.tutor{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(72vh,720px);min-height:460px}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-head b{font-family:var(--f-display);font-size:17px}
+.log{overflow-y:auto;padding:16px;display:grid;gap:14px;align-content:start}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:14.8px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.msg.me{justify-self:end;background:var(--vault);color:var(--on-vault);border-bottom-right-radius:3px}
+.msg.ai{justify-self:start;background:var(--soft);border-bottom-left-radius:3px}
+.msg.sys{justify-self:stretch;max-width:none;background:var(--brass-soft);font-size:14px}
+.msg ul,.msg ol{margin:0;padding-left:20px}
+.msg code{font-family:var(--f-mono);font-size:13px;background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}
+.msg .src{font-size:12px;color:var(--muted)}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.composer textarea{min-height:44px;height:44px;flex:1}
+.side{display:grid;gap:14px}
+.side h4{font-size:15px;margin-bottom:8px}
+.mode{display:grid;gap:6px}
+.mode label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.thinking{display:inline-flex;gap:4px}
+.thinking i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.25}50%{opacity:1}}
+.foot{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:8px;font-size:14px;z-index:20}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dim:nth-child(2){border-right:0}.dim:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .flow-arrow{display:none}
+  .learn,.rc,.rk,.tutor{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .dims,.grid2,.grid3,.grid4,.kyc-vs,.surplus{grid-template-columns:1fr}
+  .dim{border-right:0;border-bottom:1px solid var(--line)}
+  .subj{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .subj .rngcol{grid-column:1/-1}
+  .toc{grid-template-columns:1fr}
+  .om td button{width:52px;height:46px;font-size:15px}
+  .tpm{grid-template-columns:64px repeat(3,minmax(0,1fr))}
+  .msg{max-width:96%}
+}
+</style>
+<style>
+/* Chapter 5 additions: asset map, deposit lab, bond lab, alternatives lab */
+.view > *,.grid2 > *{min-width:0}
+.grade.wrap{white-space:normal}
+.amap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.chart text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.chart .pt{cursor:pointer}
+.chart .pt circle{stroke:var(--card);stroke-width:2}
+.chart .pt text{font-family:var(--f-body);font-size:10.5px;fill:var(--ink);pointer-events:none}
+.chart .pt.sel circle{stroke:var(--ink);stroke-width:2.5}
+.chart .pt.dim{opacity:.22}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.prof{display:grid;gap:10px}
+.prof dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+.prof dt{color:var(--muted)}
+.prof dd{margin:0;font-weight:500}
+.lev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--paper)}
+.seg button{flex:1 1 auto;border:0;background:transparent;padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--vault);color:var(--on-vault)}
+.fitlist{display:grid;gap:6px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;background:var(--soft);font-size:14px}
+.fit small{display:block;color:var(--muted);font-size:12.5px}
+.sortable th{cursor:pointer;user-select:none;white-space:nowrap}
+.sortable th:hover{color:var(--brass-ink)}
+.sortable tr.hl td{background:var(--brass-soft)}
+.lvl{display:inline-block;font-family:var(--f-mono);font-size:11.5px;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.dl{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs .stat b{font-size:22px}
+.vs .stat.win{outline:2px solid var(--ok);outline-offset:-2px}
+.growth svg{width:100%;height:auto}
+.growth text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.po-filter{display:flex;gap:6px;flex-wrap:wrap}
+.po-filter button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.po-filter button[aria-pressed="true"]{background:var(--vault);color:var(--on-vault);border-color:var(--vault)}
+tr[hidden]{display:none!important}
+.risks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.risk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.risk .mono{font-size:11px;color:var(--brass-ink)}
+.risk b{font-family:var(--f-display);font-size:15px}
+.risk p{font-size:13px;color:var(--muted)}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.range{display:grid;gap:4px}
+.range label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.range label b{font-family:var(--f-mono);color:var(--ink);font-weight:500}
+.classes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cls{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}
+.cls h4{font-size:15px}
+.cls .mono{font-size:11px;color:var(--brass-ink)}
+.cls ul{margin:0;padding-left:16px;font-size:13px;display:grid;gap:3px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step{background:var(--card);padding:12px;border-right:1px solid var(--line);display:grid;gap:4px;align-content:start;cursor:pointer;text-align:left;border-top:0;border-bottom:0;border-left:0}
+.step:last-child{border-right:0}
+.step .mono{font-size:11px;color:var(--brass-ink)}
+.step b{font-family:var(--f-display);font-size:14px}
+.step.on{background:var(--brass-soft)}
+.wf{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:13.5px}
+.tr .bar{height:26px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.tr .bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;transition:width .3s}
+.tr .bar s{position:absolute;inset:0 0 0 auto;background:repeating-linear-gradient(45deg,var(--bad-soft) 0 6px,transparent 6px 12px);text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.flow span{background:var(--soft);border-radius:6px;padding:5px 10px}
+.flow i{color:var(--brass-ink);font-style:normal}
+@media (max-width:980px){.amap,.dl,.bl{grid-template-columns:1fr}.risks{grid-template-columns:repeat(2,minmax(0,1fr))}.classes{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step:nth-child(3){border-right:0}.step:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.lev,.vs,.risks,.classes{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}.tr{grid-template-columns:80px minmax(0,1fr) 90px}}
+/* Chapter 8 additions: funnel, matrix, allocation lab, selection lab, valuation lab, construction lab */
+.lc svg,.fun svg,.donuts svg{width:100%;height:auto;display:block}
+.lc text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.lc .ax{stroke:var(--line);stroke-width:1}
+.lc .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.lc path.ln{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.lc .lbl{font-family:var(--f-body);font-size:11.5px}
+.steps2{font-family:var(--f-mono);font-size:13px;background:var(--soft);border-radius:8px;padding:10px 12px;display:grid;gap:3px;overflow-x:auto}
+.steps2 b{font-weight:600;color:var(--ink)}
+.ed input,.ed select{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:5px 6px;font-family:var(--f-mono);font-size:12.5px;width:100%;min-width:52px}
+.ed td,.ed th{padding:5px 6px;vertical-align:middle}
+.ed td.n{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.ed tr.in td{background:var(--ok-soft)}
+.ed tr.out td{opacity:.6}
+.ed tfoot td{font-weight:600;background:var(--soft)}
+.pane[hidden]{display:none!important}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:13px}
+.bars .t{height:20px;background:var(--soft);border-radius:6px;overflow:hidden;position:relative}
+.bars .t i{display:block;height:100%;border-radius:6px;transition:width .3s}
+.bars .t s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bars .num{text-align:right}
+.verdict{font-family:var(--f-display);font-size:22px}
+@media (max-width:640px){.bars div{grid-template-columns:84px minmax(0,1fr) 70px}}
+.loop svg{width:100%;height:auto;display:block}
+.loop .nd{cursor:pointer}
+.loop .nd circle{stroke:var(--card);stroke-width:3}
+.loop .nd.on circle{stroke:var(--ink);stroke-width:3}
+.loop text{font-family:var(--f-display);font-size:14px;fill:#fff}
+.loop .sm{font-family:var(--f-mono);font-size:10.5px;fill:rgba(255,255,255,.85)}
+.loop .arc{fill:none;stroke:var(--line);stroke-width:2.5}
+.loop .lbl{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.cmt{border-left:3px solid var(--info);background:var(--info-soft);border-radius:0 8px 8px 0;padding:10px 12px;font-size:14px;margin:10px 0}
+.cmt .h{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--info);margin-bottom:3px}
+.cmtlist{display:grid;gap:8px}
+.cmtlist .cmt{margin:0}
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.triad div{background:var(--soft);border-radius:10px;padding:12px;display:grid;gap:4px;font-size:13.5px}
+.triad b{font-family:var(--f-display);font-size:16px}
+.rpt{display:grid;gap:12px}
+.rpt .sec2{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;background:var(--card)}
+.rpt .sec2 h4{font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rpt .sec2 h4 small{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13.5px}
+.chk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.chk input{accent-color:var(--brass)}
+.pathin{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pathin input{width:72px}
+#mcqs .mcq{align-content:start}
+@media (max-width:980px){.triad{grid-template-columns:1fr}}
+@media (max-width:640px){.chk{grid-template-columns:1fr}}
+</style>
+
+<header class="hero" id="top">
+  <canvas id="guilloche" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AI-Enabled Learning Companion</div>
+      <h1 class="book">Wealth Management <span>&amp; Financial Planning Analytics</span></h1>
+      <div class="chap">
+        <div class="n">10</div>
+        <div><h2>Portfolio Revision and Reporting</h2><p>Close the feedback loop: know why and when to revise, run every formula plan on your own market path, then turn the numbers into a report a client can act on. Read, simulate, test yourself, and talk it through with your AI tutor.</p></div>
+      </div>
+      <div class="targets" aria-label="Chapter targets">
+        <span>The need for portfolio revision</span><span>Major revision strategies</span><span>Professional portfolio reports</span><span>Technology and reporting tools</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="row">
+        <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Chapter progress">
+          <circle class="bg" cx="42" cy="42" r="36"></circle>
+          <circle class="fg" id="ringFg" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"></circle>
+          <text id="ringTxt" x="42" y="48" text-anchor="middle">0%</text>
+        </svg>
+        <div>
+          <small>Your chapter progress</small>
+          <div class="k" id="progLabel">Just getting started</div>
+          <small id="progDetail">0 of 0 sections · 0/10 MCQs</small>
+        </div>
+      </div>
+      <div class="ai-pill" id="aiPill"><span class="dot" id="aiDot"></span><span id="aiTxt">Connecting AI tutor…</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Companion sections">
+  <div class="wrap" id="navLinks">
+    <a href="#overview" data-v="overview"><span class="t">00</span>Overview</a>
+    <a href="#learn" data-v="learn"><span class="t">01</span>Read the Chapter</a>
+    <a href="#plans" data-v="plans"><span class="t">02</span>Formula Plan Lab</a>
+    <a href="#arena" data-v="arena"><span class="t">03</span>Strategy Arena</a>
+    <a href="#triggers" data-v="triggers"><span class="t">04</span>Drift &amp; Triggers</a>
+    <a href="#report" data-v="report"><span class="t">05</span>Report Studio</a>
+    <a href="#practice" data-v="practice"><span class="t">06</span>Practice</a>
+    <a href="#tutor" data-v="tutor"><span class="t">AI</span>Ask the Tutor</a>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="vhead">
+    <div class="eyebrow">Chapter 10 at a glance</div>
+    <h2>Without measurement, revision is guesswork. Without revision, measurement is futile.</h2>
+    <p>Chapter 9 diagnosed the portfolio; this chapter takes the corrective action and reports it. Revision keeps the portfolio aligned with the client's goals through disciplined, rule-based plans. Reporting turns the result into decisions the client understands.</p>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div class="card" style="display:grid;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">The feedback loop</div><h3 style="font-size:19px;margin-top:4px">Measure → diagnose → revise → report</h3></div><span style="font-size:12.5px;color:var(--muted)">Select a stage</span></div>
+      <div class="loop" id="loop"></div>
+      <div class="callout" id="loop-note"></div>
+    </div>
+    <div class="card" style="display:grid;gap:12px">
+      <div><div class="eyebrow">Anuj · ₹12 lakh · price path ₹100 → 125 → 100 → 80 → 100</div><h3 style="font-size:19px;margin-top:4px">Same market, five rules, five outcomes</h3></div>
+      <div class="bars" id="ov-bars"></div>
+      <p style="font-size:12.5px;color:var(--muted)">The share price ends exactly where it started, so buy-and-hold gains nothing. Every plan profits from the volatility, by different amounts. None of them is guaranteed to win in a trending market: try it in the Strategy Arena.</p>
+    </div>
+  </div>
+  <div class="triad" id="triad"></div>
+  <p class="quote">“A good report answers three questions: Where are we today? How did we get here? What must we do next?”<small>Reporting is not a compliance ritual; it is a communication discipline, an insight engine and a trust-building mechanism (§10.4).</small></p>
+  <div class="dims" id="dims"></div>
+  <div class="grid4" id="startCards"></div>
+  <div class="card" style="display:grid;gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Review comments</div><h3 style="font-size:19px;margin-top:4px">Corrections and clarifications to the printed chapter</h3></div><span class="tag">Shown in blue throughout</span></div><p style="font-size:14px;color:var(--muted)">Each recomputed figure that differs from the print, and each point where the text needs a clarification, appears as a blue comment beside the relevant section, lab or question. All comments are collected here.</p><div class="cmtlist" id="cmtList"></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn" hidden>
+  <div class="vhead">
+    <div class="eyebrow">01 · Read the Chapter</div>
+    <h2>The full chapter, section by section</h2>
+    <p>Mark each section once you understand it. Use <b>Explain</b> to have the tutor walk through it, or <b>Quiz me</b> for a fresh question on that section. Blue boxes are review comments on the printed text.</p>
+  </div>
+  <div class="learn">
+    <nav class="toc" id="toc" aria-label="Chapter contents"></nav>
+    <div id="sections"></div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="view" id="v-plans" hidden>
+  <div class="vhead">
+    <div class="eyebrow">02 · Formula Plan Lab · §10.3</div>
+    <h2>Rules instead of forecasts</h2>
+    <p>Anuj's case is loaded: ₹12 lakh, ₹8 lakh in equity at ₹100 a share, ₹4 lakh in a debt fund, reviewed every quarter. Pick a plan, change its rule or the market path, and watch every rebalancing step against buy-and-hold.</p>
+  </div>
+  <div class="steps" id="p-tabs" role="tablist" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+  <div class="card" style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow" id="p-eyebrow"></div><h3 style="font-size:19px;margin-top:4px" id="p-title"></h3></div><div class="presets" id="p-presets"></div></div>
+    <div class="dl">
+      <div class="form" style="display:grid;gap:12px">
+        <div class="field"><label>Share price at each review (start, Q1, Q2…)</label><div class="pathin" id="p-path"></div></div>
+        <div class="field-row"><div class="field"><label for="p-c">Corpus (₹)</label><input id="p-c" inputmode="numeric"></div><div class="field" id="p-eqw"><label for="p-eq">Equity to start (₹)</label><input id="p-eq" inputmode="numeric"></div></div>
+        <div id="p-rule" style="display:grid;gap:10px"></div>
+        <div class="field-row"><div class="field"><label for="p-dr">Debt return per quarter %</label><input id="p-dr" inputmode="decimal"></div><div class="field"><label for="p-tc">Cost per trade % of value</label><input id="p-tc" inputmode="decimal"></div></div>
+      </div>
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="grid3" id="p-stats"></div>
+        <div class="lc"><div id="p-chart"></div><div class="legend"><span><i style="background:var(--brass)"></i><span id="p-lg">Plan</span> total</span><span><i style="background:var(--muted)"></i>Buy and hold</span><span><i style="background:var(--info)"></i>Plan's equity</span></div></div>
+      </div>
+    </div>
+    <div class="tbl-wrap"><table class="ed" id="p-tbl"></table></div>
+    <div class="callout" id="p-note"></div>
+    <div id="p-cmt"></div>
+  </div>
+</section>
+
+<!-- ARENA -->
+<section class="view" id="v-arena" hidden>
+  <div class="vhead">
+    <div class="eyebrow">03 · Strategy Arena · TP3 &amp; §10.3 comparison</div>
+    <h2>Which rule wins depends on the market</h2>
+    <p>Run all five plans and buy-and-hold on the same path, with the book's rules. Volatile, mean-reverting markets reward the variable plans; trending markets punish them. That is the chapter's warning: formula plans are disciplined mechanisms, not guarantees.</p>
+  </div>
+  <div class="card" style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Market scenario</div><h3 style="font-size:19px;margin-top:4px" id="ar-title"></h3></div><div class="seg" id="ar-scn"></div></div>
+    <div class="field"><label for="ar-path">Prices at each review, comma-separated</label><input id="ar-path"></div>
+    <div class="grid2" style="align-items:start"><div class="bars" id="ar-bars"></div><div class="lc"><div id="ar-chart"></div><div class="legend" id="ar-legend"></div></div></div>
+    <div class="callout" id="ar-note"></div>
+    <div class="tbl-wrap"><table id="ar-cmp"></table></div>
+  </div>
+</section>
+
+<!-- TRIGGERS -->
+<section class="view" id="v-triggers" hidden>
+  <div class="vhead">
+    <div class="eyebrow">04 · Drift &amp; Triggers · §10.1–10.2 &amp; TP5</div>
+    <h2>When should the portfolio be revised?</h2>
+    <p>Drift quietly changes the risk the client carries. Check how far one year moves the mix, then compare time-based and threshold-based rebalancing over three years, including the cost of trading too often.</p>
+  </div>
+  <div class="card" style="display:grid;gap:14px">
+    <div><div class="eyebrow">§10.1.1 · The problem of drift</div><h3 style="font-size:19px;margin-top:4px">How far does one year move a 60/40 portfolio?</h3></div>
+    <div class="dl">
+      <div class="form" style="display:grid;gap:12px">
+        <div class="field-row"><div class="field"><label for="dr-v">Portfolio (₹)</label><input id="dr-v" inputmode="numeric"></div><div class="field"><label for="dr-w">Target equity %</label><input id="dr-w" inputmode="decimal"></div></div>
+        <div class="range"><label for="dr-re">Equity return this year <b id="dr-rev"></b></label><input type="range" class="slider" id="dr-re" min="-50" max="120" step="1"></div>
+        <div class="range"><label for="dr-rd">Bond return this year <b id="dr-rdv"></b></label><input type="range" class="slider" id="dr-rd" min="-10" max="15" step="0.5"></div>
+      </div>
+      <div style="display:grid;gap:12px;min-width:0"><div class="bars" id="dr-bars"></div><div class="steps2" id="dr-steps"></div><div class="callout" id="dr-note"></div></div>
+    </div>
+    <div id="dr-cmt"></div>
+  </div>
+  <div class="card" style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">§10.2.1–10.2.2 · Time-based vs threshold-based</div><h3 style="font-size:19px;margin-top:4px">Three years, four rebalancing policies</h3></div><div class="seg" id="tg-scn"><button data-v="vol">Choppy market</button><button data-v="bull">Steady bull run</button><button data-v="crash">Crash and recovery</button></div></div>
+    <div class="grid4"><div class="field"><label for="tg-w">Target equity %</label><input id="tg-w" inputmode="decimal"></div><div class="field"><label for="tg-b">Threshold band ± points</label><input id="tg-b" inputmode="decimal"></div><div class="field"><label for="tg-c">Cost per rebalance % of traded value</label><input id="tg-c" inputmode="decimal"></div><div class="field"><label for="tg-v">Portfolio (₹)</label><input id="tg-v" inputmode="numeric"></div></div>
+    <div class="lc"><div id="tg-chart"></div><div class="legend" id="tg-legend"></div></div>
+    <div class="tbl-wrap"><table id="tg-tbl"></table></div>
+    <div class="callout" id="tg-note"></div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="view" id="v-report" hidden>
+  <div class="vhead">
+    <div class="eyebrow">05 · Report Studio · §10.4–10.7</div>
+    <h2>Turning data into decisions</h2>
+    <p>Build a client report from the chapter's twelve information heads. Every section should answer one of three questions: where are we today, how did we get here, what must we do next? Too few sections leave the client in the dark; too many become the data dump of TP1.</p>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div class="card" style="display:grid;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:18px">Report sections</h3><div class="presets" id="rp-presets"></div></div>
+      <div class="chk" id="rp-chk"></div>
+      <div class="grid3" id="rp-q"></div>
+      <div class="callout" id="rp-note"></div>
+    </div>
+    <div class="card" style="display:grid;gap:10px">
+      <h3 style="font-size:18px">Build it or buy it? (§10.5)</h3>
+      <div class="tbl-wrap"><table><tr><th></th><th>Tailor-made solution</th><th>Professional platform</th></tr><tr><td><b>Built with</b></td><td>Spreadsheets, custom dashboards, proprietary tools</td><td>Ready infrastructure for aggregation, analytics and reporting</td></tr><tr><td><b>Strength</b></td><td>Maximum flexibility and personalisation</td><td>Automation, reliability, security, standardisation</td></tr><tr><td><b>Burden</b></td><td>Data accuracy, automation, security and scale are yours</td><td>Less room for extreme customisation</td></tr><tr><td><b>Suits</b></td><td>Boutique advisers with strong process and tech skills</td><td>Larger or fast-growing practices</td></tr></table></div>
+      <p style="font-size:14px">Many successful firms run a <b>hybrid</b>: a platform for accuracy and automation, with personalised commentary layered on top.</p>
+      <div class="chips" id="rp-plat"></div>
+      <div id="rp-cmt"></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Illustrative quarterly report · sample client</div><h3 style="font-size:19px;margin-top:4px">Anuj · Constant Rupee Value Plan · Q4 review</h3></div><button class="btn sm" id="rp-print">Print this report</button></div>
+    <div class="rpt" id="rpt"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px"><h3 style="font-size:18px">Figure 10.3 · Benefits of portfolio management software (§10.7)</h3><div class="grid4" id="rp-ben"></div><p class="quote" style="margin:0">“Technology does not replace advisory judgment; it amplifies it.”</p></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice" hidden>
+  <div class="vhead">
+    <div class="eyebrow">06 · Conceptual Assessment</div>
+    <h2>Test your understanding</h2>
+    <p>The chapter's 10 MCQs with the answer key and review comments, AI-generated extras, and its 5 thought-provoking questions. Write an answer and the tutor will give feedback; questions 3–5 can be worked in the labs first.</p>
+  </div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><b id="mcq-score" class="num" style="font-size:22px">0 / 10</b> <span style="color:var(--muted);font-size:14px">correct on first try</span></div>
+    <div class="score-strip" id="strip"></div>
+    <div style="display:flex;gap:8px"><button class="btn sm" id="mcq-new">AI: new question</button><button class="btn sm ghost" id="mcq-reset">Reset answers</button></div>
+  </div>
+  <div id="ai-quiz"></div>
+  <div class="grid2" id="mcqs"></div>
+  <div class="vhead" style="margin-top:10px"><h2 style="font-size:26px">Thought-provoking questions</h2><p>Discipline, costs and communication: the judgement behind the formulas.</p></div>
+  <div class="grid2" id="tpq"></div>
+  <div class="card" style="display:grid;gap:8px"><span class="tag" style="justify-self:start">Open in the labs</span><h3 style="font-size:19px">Questions 1, 3, 4 and 5, worked</h3>
+    <ul style="margin:0;padding-left:18px;font-size:14px;display:grid;gap:3px"><li><b>TP1 data dump:</b> build a report that answers the three questions without drowning the client.</li><li><b>TP3 volatile but flat:</b> rank the four plans on a choppy path that ends where it began.</li><li><b>TP4 falling market:</b> see how Rupee Cost Averaging lowers the average cost.</li><li><b>TP5 narrow trigger:</b> compare a ±2-point band with wider bands after costs.</li></ul>
+    <div class="sec-actions"><button class="btn sm" data-go="report" data-load="tp1">Open TP1 in Report Studio</button><button class="btn sm" data-go="arena" data-load="tp3">Open TP3 in Strategy Arena</button><button class="btn sm" data-go="plans" data-load="tp4">Open TP4 in Formula Plan Lab</button><button class="btn sm" data-go="triggers" data-load="tp5">Open TP5 in Drift &amp; Triggers</button><button class="btn sm primary" data-ask="Coach me through thought-provoking question 3 of Chapter 10: in a volatile market that ends flat, which of CRVP, CRP, VRVP and VRP is likely to do best and which worst? Ask me to reason about the mechanics first, then check my reasoning against Anuj's numbers.">Work TP3 with the tutor</button></div>
+  </div>
+</section>
+
+<!-- TUTOR -->
+<section class="view" id="v-tutor" hidden>
+  <div class="vhead">
+    <div class="eyebrow">AI · Chapter-grounded tutor</div>
+    <h2>Ask anything about Chapter 10</h2>
+    <p>The tutor answers from this chapter's content, works calculations step by step, and says when a question goes beyond the chapter. When AI is unavailable, it searches the chapter text instead.</p>
+  </div>
+  <div class="tutor">
+    <div class="chat">
+      <div class="chat-head"><b>Revision &amp; Reporting Tutor</b><div style="display:flex;gap:8px"><button class="btn sm ghost" id="stop" hidden>Stop</button><button class="btn sm ghost" id="clear">New chat</button></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <textarea id="q" placeholder="Ask about a formula plan, a rebalancing trigger, a report section, or describe a client's portfolio…" aria-label="Your question"></textarea>
+        <button class="btn primary" type="submit" id="send">Ask</button>
+      </form>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h4>Teaching style</h4>
+        <div class="mode" id="modes">
+          <label><input type="radio" name="mode" value="explain" checked> <span><b>Explain</b><br><small style="color:var(--muted)">Clear answers with worked numbers</small></span></label>
+          <label><input type="radio" name="mode" value="socratic"> <span><b>Socratic</b><br><small style="color:var(--muted)">Guides you with questions</small></span></label>
+          <label><input type="radio" name="mode" value="simple"> <span><b>Beginner</b><br><small style="color:var(--muted)">Plain language, everyday examples</small></span></label>
+          <label><input type="radio" name="mode" value="exam"> <span><b>Exam prep</b><br><small style="color:var(--muted)">Crisp, point-wise answers</small></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Try asking</h4>
+        <div class="chips" id="suggest"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<footer class="foot"><div class="wrap">
+  <span>Wealth Management &amp; Financial Planning Analytics · Chapter 10 Learning Companion</span>
+  <span>For learning only, not personalised financial advice. Progress is saved in this browser.</span>
+</div></footer>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>isFinite(n)?(n<0?"−":"")+"₹"+Math.round(Math.abs(n)).toLocaleString("en-IN"):"–";
+const cr=n=>!isFinite(n)?"–":(n<0?"−":"")+(Math.abs(n)>=1e7?"₹"+(Math.abs(n)/1e7).toFixed(2)+" cr":Math.abs(n)>=1e5?"₹"+(Math.abs(n)/1e5).toFixed(2)+" lakh":inr(Math.abs(n)));
+const parse=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isFinite(n)?n:0};
+const fmt=n=>n?Math.round(n).toLocaleString("en-IN"):"";
+const pc=(n,d=1)=>isFinite(n)?(n*100).toFixed(d)+"%":"–";
+const store={get(k,d){try{const v=localStorage.getItem("wm10:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("wm10:"+k,JSON.stringify(v))}catch(e){}}};
+const imp=t=>`<div class="callout"><b>Key point:</b> ${t}</div>`;
+const tbl=(head,rows)=>`<div class="tbl-wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table></div>`;
+const ill=(t,b)=>`<div class="illus"><b class="t">${t}</b>${b}</div>`;
+
+/* ================= REVIEW COMMENTS (corrections to the print) ================= */
+const CMTS=[
+ {id:"drift",sec:"s-101",t:"§10.1.1 · the 60/40 → 75/25 example",b:"For a 60/40 portfolio to reach 75/25 in one year with bonds flat, equities must return about +100% (60 × 2 = 120; 120 ÷ 160 = 75%). A strong year of +25% moves it to about 65/35 (75 ÷ 115). The direction of the point is right; the size of the drift is larger than a typical year produces."},
+ {id:"crp",sec:"s-1032",t:"§10.3.2 · CRP arithmetic and table",b:"The 2:1 ratio is exactly 66.666…% equity. The worked steps say “× 66.67%”, but the results (₹9,33,333, ₹8,08,889, ₹7,01,037, ₹8,17,877) are exact two-thirds; at a literal 66.67% the Q1 target would be ₹9,33,380. The CRP table also mixes number formats (8,00,000, 800,000 and 400000) and shows the Q2 total as 1,213,334 against ₹12,13,333 in the text. This companion uses exact 2:1 and reproduces the final ₹12,26,815."},
+ {id:"vrp",sec:"s-1034",t:"§10.3.4 · VRP table heading",b:"The VRP table is headed “Active Strategy (Revision – Constant Ratio Plan)”. It shows the Variable Ratio Plan; the figures themselves (₹13,10,400 final) are correct."},
+ {id:"rca",sec:"s-1035",t:"§10.3.5 · reading the RCA table",b:"Clarification: each instalment is invested at the start of a quarter, so the purchase prices are ₹100, ₹125, ₹100 and ₹80, and the holding is valued at the final ₹100. Until the last instalment, part of the corpus waits in cash at 0%. RCA therefore wins on this path, but in a steadily rising market investing the lump sum at once would end higher."},
+ {id:"rep",sec:"s-104",t:"§10.4 · wording",b:"“This chapter explains how portfolio reporting is structured…” refers to this section (10.4–10.7), not the whole chapter, most of which covers revision."},
+ {id:"plat",sec:"s-105",t:"§10.6 · platform names",b:"Spellings in the platform tables: “M-Proft” is MProfit, “Share Sight” is Sharesight, “Y-Charts” is YCharts and “Factset” is FactSet. The printed tables carry access codes and sample report images, which are not reproduced here; check each provider's current offering before choosing."},
+ {id:"mcq13",sec:"s-cmp",t:"MCQs 1–3 · terms not used in the chapter",b:"MCQs 1–3 use “constant mix”, “dollar cost averaging” and CPPI. Constant mix is this chapter's Constant Ratio Plan, dollar cost averaging is Rupee Cost Averaging, and CPPI (equity = multiplier × cushion) appears as Insured Asset Allocation in Chapter 8, §8.3.5. Q3 is in dollars: 2 × ($7m − $4m) = $6m. Q2's “volatile” means a market that swings but does not trend."},
+ {id:"mcq8",sec:"s-1032",t:"MCQ 8 · answer key",b:"If a ₹2,00,000 portfolio starts 50/50 and the stock portion rises to ₹1,20,000, bonds are still ₹1,00,000 and the total is ₹2,20,000. Rebalancing to 50% means ₹1,10,000 each: sell ₹10,000 of stocks, option (c). The key's option (a), sell ₹20,000, holds only if the total stayed ₹2,00,000 (bonds fell to ₹80,000), which the question does not say."}
+];
+const C=id=>{const c=CMTS.find(x=>x.id===id);return`<aside class="cmt"><span class="h">✎ Review comment · ${c.t}</span>${c.b}</aside>`};
+
+/* ================= CHAPTER CONTENT ================= */
+const DIMS=[
+ {id:"d1",num:"§10.1–10.2",title:"Why and when to revise",items:["Drift, risk and changing goals","Time- vs threshold-based","Client and holding triggers"]},
+ {id:"d2",num:"§10.3.1–10.3.4",title:"Formula plans",items:["Constant Rupee Value Plan","Constant Ratio Plan","Variable rupee value & ratio plans"]},
+ {id:"d3",num:"§10.3.5",title:"Comparison & Rupee Cost Averaging",items:["What stays constant, what changes","RCA: fixed amount, regular intervals","Revision vs accumulation"]},
+ {id:"d4",num:"§10.4–10.7",title:"Reporting & technology",items:["Purpose: where, how, what next","Twelve information heads","Platforms and software benefits"]}
+];
+const S=[
+{id:"s-intro",dim:null,num:"10.0",title:"Introduction: completing the feedback loop",html:`
+<p>Portfolio measurement (Chapter 9) gives the diagnostic checks, assessing performance against risk and asset allocation. <b>Portfolio revision</b> is the corrective action that follows the diagnosis; it completes the feedback loop essential to active wealth management.</p>
+<p>Revision, also called rebalancing or monitoring, is the proactive process of adjusting the portfolio to keep it aligned with the client's goals. <b>Without measurement, revision is blind guesswork; without revision, measurement identifies problems but provides no solutions.</b> Together they create a dynamic, disciplined system answering <i>why</i>, <i>when</i> and <i>how</i> to revise.</p>`},
+{id:"s-d1",dim:"d1",head:true,num:"§10.1–10.2",title:"Why and when to revise",html:`<p>Markets move, lives change, holdings disappoint: each pulls the portfolio away from its plan.</p>`},
+{id:"s-101",dim:"d1",num:"10.1",title:"Why there is a need to revise the portfolio",html:`
+<ol><li><b>The problem of drift (10.1.1):</b> a 60% stock / 40% bond portfolio can become 75/25 after a strong equity run, making it riskier than intended. Revision sells some of the outperformer and buys the underperformer to return to 60/40, enforcing “sell high, buy low”.</li>
+<li><b>To manage risk (10.1.2):</b> drift can expose the client to more risk than their capacity and willingness allow; an investor nearing retirement cannot afford an accidentally aggressive portfolio.</li>
+<li><b>To realign with changes (10.1.3):</b> goals evolve, e.g. from “retirement in 30 years” to “a house in 5 years”, shifting from growth assets to bonds and cash.</li>
+<li><b>Changing market and economic conditions (10.1.4):</b> strategic adjustments for long-term forecasts, e.g. adding gold as an inflation hedge.</li>
+<li><b>To improve performance (10.1.5):</b> replace holdings with declining sales, rising debt or poor management; switch to better-value alternatives; handle acquisitions that turn a stock into cash or another company's stock.</li>
+<li><b>Demographic changes (10.1.6):</b> higher income may permit more risk; a job loss or medical emergency calls for a conservative stance or liquidation; an inheritance must be integrated.</li></ol>
+${C("drift")}`},
+{id:"s-102",dim:"d1",num:"10.2",title:"When to do the revision",html:`
+${tbl(["Trigger","How it works","Advantage","Drawback"],[["Time-based (10.2.1)","Review and rebalance at fixed intervals: quarterly, half-yearly or annually","Simple and systematic","Inefficient if the portfolio has not drifted meaningfully"],["Threshold-based (10.2.2)","Rebalance when an asset class leaves its band, e.g. 60% equity allowed between 55% and 65%","Acts only when needed to control risk","Needs more frequent monitoring"]])}
+<p>Threshold rules are disciplined formula plans that keep emotion out of the decision.</p>
+<p><b>Changes in client circumstances (10.2.3)</b>, often the most important trigger: a shift in risk attitude (after a crash or an inheritance), a changed timeline (early retirement, a house in 3 years rather than 10, a new child), a major expense, a bonus or a job loss, or a goal achieved and replaced (from accumulation to preservation or income).</p>
+<p><b>Performance review of holdings (10.2.4):</b> a darkening earnings outlook, weakening competitive position, unsustainable debt or poor management; a superior alternative. Portfolio-centric reasons include <b>tax-loss harvesting</b> (selling at a loss to offset capital gains), <b>consolidation</b> to remove overlap, and systematically moving appreciated assets into underweight areas.</p>`},
+{id:"s-d2",dim:"d2",head:true,num:"§10.3",title:"Formula plans: rules instead of forecasts",html:`<p>Active decisions executed through passive, predetermined rules. Anuj's ₹12 lakh case runs through every plan on the same path: ₹100 → 125 → 100 → 80 → 100.</p>`},
+{id:"s-103",dim:"d2",num:"10.3",title:"Approaches to portfolio revision",html:`
+<p>Disciplined revision strategies are rules-based approaches that maintain a predetermined risk level and asset allocation over time. Their core principle: <b>avoid market timing and forecasting</b>. The aim is not to beat the market but to keep the portfolio aligned with the long-term strategic allocation, controlling risk and enforcing “buy low, sell high”. Wealth managers generally use <b>formula plans</b>: active, but executed through passive predetermined rules.</p>
+<p>Figure 10.1 groups them as: Constant Rupee Value Plan (CRVP), Constant Ratio Plan (CRP), Variable Rupee Value Plan (VRVP), Variable Ratio Plan (VRP), and Rupee Cost Averaging (RCA).</p>`},
+{id:"s-1031",dim:"d2",num:"10.3.1",title:"Constant Rupee Value Plan (CRVP)",html:`
+<p>The Indian equivalent of the constant dollar plan: decide in advance how much money should stay in the volatile asset and hold that <b>rupee value</b> regardless of short-term moves, keeping the rest in a stable asset. The investor does not ask “what will the market do?” but follows the rule: after a rise, move gains to the conservative asset; after a fall, move money back into the risky asset. CRVP is not a guarantee of superior returns; in a prolonged decline it keeps directing money into equity.</p>
+${ill("Case · Anuj, 40, ₹12 lakh · from buy-and-hold to CRVP",`<p>Buy-and-hold: 12,000 shares at ₹100. CRVP: ₹8 lakh equity (8,000 shares) + ₹4 lakh debt fund, reviewed quarterly. Rule: keep equity at ₹8,00,000.</p>
+${tbl(["Quarter","Price","Equity before","Action","Shares after","Debt","CRVP total","Buy &amp; hold"],[["Start","₹100","₹8,00,000","–","8,000","₹4,00,000","₹12,00,000","₹12,00,000"],["Q1","₹125","₹10,00,000","Sell 1,600","6,400","₹6,00,000","₹14,00,000","₹15,00,000"],["Q2","₹100","₹6,40,000","Buy 1,600","8,000","₹4,40,000","₹12,40,000","₹12,00,000"],["Q3","₹80","₹6,40,000","Buy 2,000","10,000","₹2,80,000","₹10,80,000","₹9,60,000"],["Q4","₹100","₹10,00,000","Sell 2,000","8,000","₹4,80,000","₹12,80,000","₹12,00,000"]])}
+<p>Passive is ahead after Q1 (CRVP deliberately gives up some upside), but CRVP sells at ₹125, buys back at ₹100 and ₹80, and ends at <b>₹12.80 lakh, ₹80,000 ahead</b>, although the price ends where it began. Volatility becomes an opportunity. In a strong bull market passive may win; in a prolonged bear market CRVP may lag for long.</p>`)}`},
+{id:"s-1032",dim:"d2",num:"10.3.2",title:"Constant Ratio Plan (CRP)",html:`
+<p>CRVP asks “how much money should stay in equity?”; CRP asks “what <b>proportion</b> should stay in equity?”. A predetermined equity:debt ratio is restored at every review: sell equity when it becomes overweight, buy when underweight. The rupee value of equity is allowed to grow with the portfolio.</p>
+${ill("Anuj with a 2:1 ratio (66.67% equity : 33.33% debt)",`
+${tbl(["Quarter","Price","Ratio before","Action","Shares after","Equity after","Debt after","CRP total"],[["Start","₹100","2:1","–","8,000","₹8,00,000","₹4,00,000","₹12,00,000"],["Q1","₹125","2.5:1","Sell 533","7,467","₹9,33,333","₹4,66,667","₹14,00,000"],["Q2","₹100","1.6:1","Buy 622","8,089","₹8,08,889","₹4,04,444","₹12,13,333"],["Q3","₹80","1.6:1","Buy 674","8,763","₹7,01,037","₹3,50,519","₹10,51,556"],["Q4","₹100","2.5:1","Sell 584","8,179","₹8,17,877","₹4,08,938","₹12,26,815"]])}
+<p>CRP ends at <b>₹12,26,815, ₹26,815 ahead</b> of buy-and-hold. <i>CRVP keeps the amount constant; CRP keeps the proportion constant.</i></p>`)}
+${C("crp")}`},
+{id:"s-1033",dim:"d2",num:"10.3.3",title:"Variable Rupee Value Plan (VRVP)",html:`
+<p>VRVP takes CRVP a step further: the rupee target for equity itself changes with predetermined market conditions. <b>Market rises → reduce the rupee target; market falls → increase it.</b> The portfolio grows more conservative at higher levels and more aggressive at lower ones.</p>
+${ill("Anuj's VRVP rule",`
+${tbl(["Market level","Equity target","Action","Equity after","Debt after","VRVP total"],[["Start ₹100","₹8,00,000","–","₹8,00,000","₹4,00,000","₹12,00,000"],["Rises to ₹125","₹6,00,000","Sell ₹4,00,000 (3,200 shares)","₹6,00,000","₹8,00,000","₹14,00,000"],["Back to ₹100","₹8,00,000","Buy ₹3,20,000 (3,200 shares)","₹8,00,000","₹4,80,000","₹12,80,000"],["Falls to ₹80","₹10,00,000","Buy ₹3,60,000 (4,500 shares)","₹10,00,000","₹1,20,000","₹11,20,000"],["Recovers to ₹100","₹8,00,000","Sell ₹4,50,000 (4,500 shares)","₹8,00,000","₹5,70,000","₹13,70,000"]])}
+<p>VRVP ends at <b>₹13,70,000, ₹1,70,000 ahead</b> (CRVP: ₹80,000). It exploits volatility more aggressively, but its result depends heavily on the rules and on the market; a prolonged rise or decline can produce very different outcomes. Note how thin the debt reserve becomes at ₹80 (₹1.2 lakh).</p>`)}`},
+{id:"s-1034",dim:"d2",num:"10.3.4",title:"Variable Ratio Plan (VRP)",html:`
+<p>CRP fixes the proportion; VRP lets the target ratio change with market levels. CRP asks “what proportion should be in equity?”; VRP asks “what proportion <b>at this market level</b>?”. Higher market → lower equity ratio; lower market → higher equity ratio.</p>
+${ill("Anuj's VRP rule",`
+${tbl(["Market level","Target equity","Action","Equity after","Debt after","VRP total"],[["Start ₹100","66.67%","–","₹8,00,000","₹4,00,000","₹12,00,000"],["Rises to ₹125","50%","Sell ₹3,00,000","₹7,00,000","₹7,00,000","₹14,00,000"],["Back to ₹100","66.67%","Buy ₹2,80,000","₹8,40,000","₹4,20,000","₹12,60,000"],["Falls to ₹80","80%","Buy ₹2,01,600 (2,520 shares)","₹8,73,600","₹2,18,400","₹10,92,000"],["Recovers to ₹100","66.67%","Sell ₹2,18,400","₹8,73,600","₹4,36,800","₹13,10,400"]])}
+<p>VRP ends at <b>₹13,10,400, ₹1,10,400 ahead</b> (CRP: ₹26,815).</p>`)}
+${C("vrp")}`},
+{id:"s-d3",dim:"d3",head:true,num:"§10.3 · comparison",title:"Comparing the plans; Rupee Cost Averaging",html:`<p>What each plan holds constant, what it lets change, and how RCA differs from all four.</p>`},
+{id:"s-cmp",dim:"d3",num:"10.3 · table",title:"Comparative analysis of revision strategies",html:`
+${tbl(["Strategy","What stays constant or changes","Market approach","Key action","Described as"],[["CRVP","Rupee value of equity stays constant","Target does not change with the market","Sell after rises, buy after falls to restore the fixed ₹ target","Fixed ₹, fixed rule"],["CRP","Equity–debt ratio stays constant","Maintains a predetermined allocation","Sell overweight, buy underweight equity","Fixed %, fixed rule"],["VRVP","Rupee value of equity changes with conditions","Raises the target in falls, cuts it in rises","Buy more at lower levels, reduce at higher levels","Variable ₹, market-responsive"],["VRP","Equity–debt ratio changes with conditions","More aggressive low, more conservative high","Change the target equity % on predetermined signals","Variable %, market-responsive"]])}
+${tbl(["Strategy (Anuj, ₹12 lakh)","Final value","Gain over buy-and-hold"],[["Buy and hold","₹12,00,000","Nil"],["Rupee Cost Averaging","₹12,15,000","₹15,000"],["Constant Ratio Plan","₹12,26,815","₹26,815"],["Constant Rupee Value Plan","₹12,80,000","₹80,000"],["Variable Ratio Plan","₹13,10,400","₹1,10,400"],["Variable Rupee Value Plan","₹13,70,000","₹1,70,000"]])}
+${imp("Volatility can create rebalancing opportunities, but no revision strategy guarantees superior returns. Results depend on the market, the rules, costs, taxes and disciplined execution.")}
+${C("mcq13")}`},
+{id:"s-1035",dim:"d3",num:"10.3.5",title:"Rupee Cost Averaging (RCA)",html:`
+<p>Instead of choosing the right moment, invest a <b>fixed rupee amount at regular intervals</b>, buying fewer units when prices are high and more when they are low, which softens short-term fluctuations and removes the pressure to predict.</p>
+${ill("Anuj invests ₹3,00,000 a quarter",`
+${tbl(["Quarter","Price","Invested","Shares bought","Cumulative shares"],[["Q1","₹100","₹3,00,000","3,000","3,000"],["Q2","₹125","₹3,00,000","2,400","5,400"],["Q3","₹100","₹3,00,000","3,000","8,400"],["Q4","₹80","₹3,00,000","3,750","12,150"]])}
+<p class="mono">Value at ₹100 = 12,150 × 100 = ₹12,15,000 (gain ₹15,000)<br>Average cost = 12,00,000 ÷ 12,150 = ₹98.77 per share</p>`)}
+${tbl(["Strategy","Core rule","What drives the action"],[["CRVP","Fixed ₹ in equity","Equity value"],["CRP","Fixed equity %","Portfolio ratio"],["VRVP","Change the ₹ equity target","Market conditions"],["VRP","Change the equity %","Market conditions"],["RCA","Invest a fixed ₹ periodically","Time and fixed amount"]])}
+<p><b>A conceptual distinction:</b> the four plans rebalance an existing portfolio; RCA is an <b>accumulation</b> strategy that decides how new money enters the market. It does not sell an asset because its allocation changed.</p>
+${C("rca")}`},
+{id:"s-d4",dim:"d4",head:true,num:"§10.4–10.7",title:"Reporting and technology",html:`<p>Reporting is the bridge between financial strategy and client experience.</p>`},
+{id:"s-104",dim:"d4",num:"10.4",title:"Portfolio reporting: turning data into decisions",html:`
+<p>Even a well-designed plan loses value if the investor cannot see how the portfolio is performing, what risks are emerging and how progress maps to life goals. Reporting is <b>a communication discipline, an insight engine and a trust-building mechanism</b>, not a compliance ritual.</p>
+<p><b>Purpose (10.4.1).</b> Reporting creates <b>visibility</b>: it explains what happened, why, and what it implies. For the adviser it is a <b>discipline of accountability</b>: deviations become visible early, before small drifts become structural risks, an internal audit of decision quality. Psychologically it anchors investors to process rather than noise, discourages impulsive decisions and builds trust. A good report answers: <b>(a) Where are we today? (b) How did we get here? (c) What must we do next?</b></p>
+${C("rep")}`},
+{id:"s-1042",dim:"d4",num:"10.4.2",title:"Key information heads in a professional report",html:`
+${tbl(["Section","Purpose","Key information"],[["Client profile summary","Strategic context and suitability","Goals, risk tolerance, horizon, liquidity needs, constraints"],["Portfolio snapshot","Immediate financial position","Total value, net gain/loss, YTD and since-inception return, asset mix, cash"],["Asset allocation &amp; diversification","Structure and risk architecture","Target vs actual, sector and geographic exposure, concentration"],["Performance analysis","Returns in context","Vs benchmark, rolling returns, drawdowns, risk-adjusted returns, attribution"],["Cash flow &amp; transactions","Capital movement, transparently","Contributions, withdrawals, dividends, interest, fees"],["Risk dashboard","Makes risk visible","Volatility, equity exposure, liquidity buffer, concentration, stress scenarios"],["Goal progress tracking","Links money to milestones","Target, funded value, progress %, time remaining"],["Tax efficiency summary","Post-tax impact","Realised gains/losses, estimated tax, harvesting opportunities"],["Holdings &amp; positions","Full transparency","Name, allocation %, value, contribution"],["Advisor commentary","Professional interpretation","Outlook, rationale, behavioural guidance"],["Recommended actions","Next steps","Rebalancing, tax actions, allocation changes, documentation"],["Compliance &amp; disclosures","Regulatory transparency","Fees, methodology, disclaimers"]])}`},
+{id:"s-105",dim:"d4",num:"10.5–10.6",title:"Generating reports: build or buy; platforms",html:`
+<p><b>Tailor-made solution (10.5.1):</b> spreadsheets, custom dashboards or proprietary tools; maximum flexibility and personalisation, suited to boutique advisers, but data accuracy, automation, security and scale must be managed internally. <b>Professional platform (10.5.2):</b> automated feeds, performance calculation, compliance checks and visual presentation; reliable, secure and standardised, at the cost of extreme customisation. Many firms use a <b>hybrid</b>: platform accuracy plus personalised commentary.</p>
+<p><b>Platforms named in the chapter (10.6).</b> India: MProfit, Invest Plus, Moneycontrol, Portfolio Vista, ET Portfolio, Sharesight, Bubble PPM. Global: Koyfin, Portfolio Visualizer, Kwanti, YCharts, FactSet. Their value is standardisation as much as automation: accurate, consistent, compliant and scalable reporting, so advisers spend less time compiling numbers and more time interpreting them.</p>
+${C("plat")}`},
+{id:"s-107",dim:"d4",num:"10.7",title:"Benefits of portfolio management software",html:`
+<ol><li><b>Operational efficiency:</b> one cloud system for data, transactions and analytics; faster reporting cycles.</li><li><b>Better decision quality:</b> structured multi-source data; evidence replaces intuition.</li><li><b>Automation and error reduction:</b> no repetitive entry, reconciliation or manual reports.</li><li><b>Real-time visibility:</b> live tracking, proactive rather than reactive responses.</li><li><b>Structured client support:</b> documentation and onboarding reduce adoption friction.</li><li><b>Customisable reporting:</b> communication tailored to client preferences.</li><li><b>Risk monitoring:</b> volatility, concentration and exposure quantified.</li><li><b>Scalability:</b> accounts, asset classes and report layers added without restructuring.</li></ol>
+${imp("Software does not replace advisory judgment; it amplifies it, freeing wealth managers to focus on human insight, trust and long-term guidance.")}`},
+{id:"s-recap",dim:"d4",num:"Recap",title:"Let's recapitulate",html:`
+<ul><li>Revision completes the feedback loop by turning measurement and diagnosis into corrective action.</li><li>Drift alters the intended risk profile. Revision may be triggered by allocation changes, goals, risk tolerance, income or circumstances, markets and the economy, or deteriorating holdings.</li><li>Revision can be time-based or threshold-based; significant client or holding changes also warrant a review.</li><li>CRVP keeps a fixed rupee value in the aggressive asset; CRP a fixed ratio; VRVP changes the rupee target with market conditions; VRP changes the target percentage.</li><li>RCA invests a fixed amount regularly; it decides how new money enters, rather than revising an existing portfolio.</li><li>No revision strategy guarantees superior returns: results depend on the market, the rules, costs, taxes and discipline.</li><li>Reporting explains where the portfolio is, how it got there and what should follow, across profile, snapshot, allocation, performance, cash flow, risk, goals, tax, holdings, commentary, actions and disclosures.</li><li>Technology amplifies professional judgment; it does not replace it.</li></ul>`}
+];
+const MCQ=[
+["A portfolio revision strategy that makes use of a “multiplier” is:",["Constant mix","Constant proportion portfolio insurance (CPPI)","Dollar cost averaging","Tactical asset allocation"],1,"CPPI sets equity = multiplier × (portfolio − floor)."+C("mcq13")],
+["A constant mix strategy does best in a _____ market.",["Volatile","Declining","Rising","Flat"],0,"A constant mix (the Constant Ratio Plan) sells after rises and buys after falls, so it profits from swings that reverse."],
+["A portfolio has a floor value of $4 million, a market value of $7 million, and a multiplier of 2. What should be the initial exposure to stocks according to the CPPI strategy?",["$3 million","$6 million","$8 million","$11 million"],1,"Cushion = 7 − 4 = $3m; exposure = 2 × 3 = $6m."],
+["When stocks outperform bonds, rebalancing a portfolio with a constant mix strategy (e.g., 60% stocks/40% bonds) requires:",["Buying stocks and selling bonds","Buying bonds and selling stocks","Buying more of both stocks and bonds","Selling both stocks and bonds"],1,"Stocks are overweight: sell them and buy bonds back to 60/40."],
+["Under a Constant Rupee Plan, if the speculative portion drops significantly below the target, the investor must:",["Sell bonds to buy more stocks","Sell stocks to buy more bonds","Abandon the plan immediately","Increase the target value to match the current value"],0,"Restore the fixed rupee target from the conservative asset (Anuj's Q2 and Q3)."],
+["Which of the following is a significant disadvantage of the Variable Ratio Plan?",["It is purely mechanical and requires no judgment","It guarantees profits in a falling market","It requires the investor to accurately judge what constitutes a “high” or “low” market","It prevents any selling of stocks"],2,"The zones (₹125 high, ₹80 low) must be set in advance; wrong zones mean wrong signals."],
+["Compared to the Constant Rupee Plan, the Constant Ratio Plan is considered more balanced because it:",["Avoids investing in stocks altogether","Allows the aggressive portion to grow indefinitely in a bull market","Keeps the proportion of risk constant relative to the total portfolio size","Requires less frequent monitoring"],2,"Risk scales with the portfolio: the percentage is constant, the rupee value is not."],
+["An investor using a Constant Ratio Plan has a portfolio value of Rs. 200,000 with a target of 50% stocks and 50% bonds. If the stock portion increases to Rs. 120,000, what action is required to rebalance?",["Sell Rs. 20,000 of stocks and buy bonds","Buy Rs. 20,000 of stocks with bond proceeds","Sell Rs. 10,000 of stocks and buy bonds","Buy Rs. 10,000 of stocks with bond proceeds"],0,"The book's key is (a). Read the review comment below before relying on it."+C("mcq8")],
+["In a Variable Ratio Plan, if the stock market rises to a level considered “dangerously high,” the prescribed action is to:",["Increase the target percentage of stocks","Decrease the target percentage of stocks","Maintain the current ratio as per the last rebalancing date","Borrow money to buy more stocks"],1,"Higher market → lower equity ratio (Anuj: 50% at ₹125)."],
+["The Variable Ratio Plan differs from the Constant Ratio Plan primarily because it:",["Ignores the bond portion entirely","Uses a multiplier to determine stock exposure","Changes the target mix based on the level of the stock market","Requires monthly investments regardless of price"],2,"The ratio itself responds to the market level."]
+];
+const TPQ=[
+["A client requests a portfolio report containing every possible data point: daily prices, all historical transactions, dozens of performance ratios, and a complete list of every holding's financial statements. As the portfolio manager, you know this “data dump” would be overwhelming and obscure the most important insights. How do you balance the client's request for comprehensive information with your duty to provide clear, meaningful reporting? What would your ideal report structure look like?","Layer it: a summary answering the three questions, with detail in appendices. Try it in Report Studio."],
+["With the rise of ESG investing, how should portfolio reporting evolve? A traditional report might show strong returns, but what if those returns come from companies with poor environmental records? Should a client's values and impact be reported alongside financial performance, and if so, how can that be measured and presented?","Think of an ESG section in the risk dashboard and holdings: scores, controversies, carbon intensity."],
+["During a period of high market volatility (prices moving sharply up and down but ending flat), which of the four plans (CRVP, CRP, VRVP, VRP) is likely to perform the best? Which is likely to perform the worst? Explain the mechanics behind your reasoning.","On Anuj's path: VRVP ₹1.70 lakh, VRP ₹1.10 lakh, CRVP ₹80,000, CRP ₹26,815. Run it in the Strategy Arena."],
+["During a steep market decline, an investor following a Rupee Cost Averaging plan feels anxious as they continue to invest new money into a falling market. Explain to them how this plan works in the falling market.","Each fixed instalment buys more units; the average cost falls below the average price."],
+["A financial advisor suggests using a Constant Ratio Plan with a very narrow rebalancing trigger (e.g., rebalance if the stock/bond ratio changes by just 2%). The client is concerned about high brokerage fees and taxes. Analyse the trade-off between maintaining a precise asset allocation and the costs of frequent trading.","Compare a ±2-point band with ±5 and annual rebalancing in Drift & Triggers."]
+];
+const strip=h=>h.replace(/<sup>/g,"^").replace(/<tr>/g,"\n").replace(/<\/t[dh]>/g," | ").replace(/<br>/g,"\n").replace(/<\/p>|<\/li>|<\/div>|<\/aside>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&nbsp;/g," ").replace(/\n\s*\n+/g,"\n").trim();
+const KNOW=S.map(s=>`## ${s.num} ${s.title}\n${strip(s.html)}`).join("\n\n")
+ +"\n\n## Formulas and rules\nCRVP: equity target fixed in rupees; trade = equity value - target. CRP: equity target = total x fixed equity share (2:1 = two-thirds). VRVP: rupee target depends on the market level (Anuj: Rs 6 lakh at 125, Rs 8 lakh at 100, Rs 10 lakh at 80). VRP: equity share depends on the market level (50% at 125, 66.67% at 100, 80% at 80). RCA: fixed amount each period; shares = amount / price; average cost = total invested / total shares (a harmonic mean, never above the average price). Drift: new equity weight = E(1+re) / [E(1+re) + D(1+rd)]. Threshold band e.g. 60% +/- 5. CPPI (Chapter 8): equity = multiplier x (portfolio - floor)."
+ +"\n\n## Review comments on the printed chapter\n"+CMTS.map(c=>`${c.t}: ${c.b}`).join("\n")
+ +"\n\n## Thought-provoking questions\n"+TPQ.map((t,i)=>`${i+1}. ${t[0]}`).join("\n")
+ +"\n\n## Chapter MCQs with answers\n"+MCQ.map((m,i)=>`${i+1}. ${m[0]} Answer: ${m[1][m[2]]}`).join("\n")+"\n(Review comment: MCQ 8 is ambiguous; if bonds stay at 1,00,000 the correct action is to sell Rs 10,000.)";
+const CHUNKS=S.flatMap(s=>strip(s.html).split("\n").filter(x=>x.length>40).map(t=>({sec:s,t})));
+
+/* ================= PROGRESS ================= */
+let done=new Set(store.get("done",[]));
+let mcqState=store.get("mcq",{});
+let visited=new Set(store.get("visited",[]));
+const learnable=S.filter(s=>!s.head);
+const TOOLS=["plans","arena","triggers","report","tutor"];
+function updateProgress(){
+  const secs=learnable.filter(s=>done.has(s.id)).length;
+  const right=Object.values(mcqState).filter(v=>v.ok).length,answered=Object.keys(mcqState).length;
+  const tools=TOOLS.filter(v=>visited.has(v)).length;
+  const pct=Math.round(100*(secs/learnable.length*0.55+answered/MCQ.length*0.3+tools/TOOLS.length*0.15));
+  $("#ringFg").style.strokeDashoffset=226.2*(1-pct/100);$("#ringTxt").textContent=pct+"%";
+  $("#progLabel").textContent=pct>=90?"Chapter mastered":pct>=60?"Well on your way":pct>=25?"Building momentum":pct>0?"Off to a start":"Just getting started";
+  $("#progDetail").textContent=`${secs} of ${learnable.length} sections · ${right}/${MCQ.length} MCQs correct · ${tools}/${TOOLS.length} tools used`;
+  DIMS.forEach(d=>{const all=learnable.filter(s=>s.dim===d.id),k=all.filter(s=>done.has(s.id)).length;const b=$(`#bar-${d.id}`);if(b)b.style.width=(all.length?100*k/all.length:0)+"%"});
+  $$("#toc a[data-s]").forEach(a=>{const ck=a.querySelector(".ck");if(ck)ck.textContent=done.has(a.dataset.s)?"✓":""});
+}
+
+/* ================= OVERVIEW + LEARN ================= */
+$("#dims").innerHTML=DIMS.map((d,i)=>`<a class="dim" href="#learn" data-jump="s-${d.id}">${i<3?'<span class="flow-arrow" aria-hidden="true">→</span>':""}<span class="step">${d.num}</span><h3>${d.title}</h3><ul>${d.items.map(x=>`<li>${x}</li>`).join("")}</ul><div class="bar"><i id="bar-${d.id}"></i></div></a>`).join("");
+const START=[["learn","Read","The complete chapter with Anuj's case through every plan, and review comments on the print."],["plans","Simulate","CRVP, CRP, VRVP, VRP and RCA step by step on any price path."],["arena","Compare","All five plans against buy-and-hold in volatile, rising and falling markets."],["report","Report","Build a client report that answers where, how and what next."]];
+$("#startCards").innerHTML=START.map(s=>`<a class="card" href="#${s[0]}" style="text-decoration:none;color:inherit;display:grid;gap:6px"><span class="eyebrow">${s[1]}</span><span style="font-size:14px;color:var(--muted)">${s[2]}</span><span style="color:var(--brass-ink);font-size:14px;font-weight:600">Open →</span></a>`).join("");
+$("#toc").innerHTML=S.map(s=>`<a href="#learn" data-jump="${s.id}" ${s.head?'class="d"':`data-s="${s.id}"`}><span class="mono">${s.num}</span><span>${s.title}</span>${s.head?"":'<span class="ck"></span>'}</a>`).join("");
+$("#sections").innerHTML=S.map(s=>`<article class="sec${s.head?" dimhead":""}" id="${s.id}">
+ <div class="h"><span class="mono">${s.num}</span><h3>${s.title}</h3></div>
+ <div class="prose">${s.html}</div>
+ ${s.head?"":`<div class="sec-actions"><button class="btn sm done-btn" data-done="${s.id}" aria-pressed="${done.has(s.id)}">${done.has(s.id)?"✓ Understood":"Mark as understood"}</button><button class="btn sm" data-explain="${s.id}">Explain</button><button class="btn sm" data-quiz="${s.id}">Quiz me</button></div>`}
+</article>`).join("");
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");
+  if(j){e.preventDefault();go("learn");requestAnimationFrame(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+  const d=e.target.closest("[data-done]");
+  if(d){const id=d.dataset.done;done.has(id)?done.delete(id):done.add(id);store.set("done",[...done]);d.setAttribute("aria-pressed",done.has(id));d.textContent=done.has(id)?"✓ Understood":"Mark as understood";updateProgress();return}
+  const x=e.target.closest("[data-explain]");
+  if(x){const s=S.find(s=>s.id===x.dataset.explain);ask(`Explain section ${s.num} "${s.title}" so I really understand it. Use an example and end with one check-your-understanding question.`);return}
+  const q=e.target.closest("[data-quiz]");
+  if(q){const s=S.find(s=>s.id===q.dataset.quiz);go("practice");aiQuiz(s);return}
+  const g=e.target.closest("[data-go]");
+  if(g){const L=LOADERS[g.dataset.go];if(L&&g.dataset.load)L(g.dataset.load);go(g.dataset.go);return}
+  const a=e.target.closest("[data-ask]");
+  if(a){ask(a.dataset.ask);return}
+});
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+const segSet=(id,v)=>$$(id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v)));
+const LOADERS={};
+
+/* generic line chart */
+function lineChart(el,series,o){const W=760,H=o.h||300,L=64,R=16,T=14,B=34;
+  const xs0=Math.min(...series.flatMap(s=>s.pts.map(p=>p[0]))),xs1=Math.max(...series.flatMap(s=>s.pts.map(p=>p[0])));
+  let ymax=Math.max(1,...series.flatMap(s=>s.pts.map(p=>p[1])));const step=niceStep(ymax/4);ymax=Math.ceil(ymax/step)*step;
+  const X=x=>L+(x-xs0)/(xs1-xs0||1)*(W-L-R),Y=y=>T+(1-Math.max(0,y)/ymax)*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||"Chart")}">`;
+  for(let v=0;v<=ymax+1e-6;v+=step)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"></line><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${o.yf(v)}</text>`;
+  const xt=o.xstep||5;for(let x=Math.ceil(xs0/xt)*xt;x<=xs1;x+=xt)s+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle">${x}</text>`;
+  s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"></line>`;
+  (o.marks||[]).forEach(m=>{s+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${Y(0)}" style="stroke:${m.c||"var(--muted)"};stroke-dasharray:4 4"></line><text class="lbl" x="${X(m.x)+(m.anchor==="end"?-5:5)}" y="${T+12+(m.dy||0)}" text-anchor="${m.anchor||"start"}" style="fill:${m.c||"var(--muted)"}">${esc(m.t)}</text>`});
+  series.forEach(se=>{if(!se.pts.length)return;s+=`<path class="ln" d="${se.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ")}" style="stroke:${se.c}${se.dash?";stroke-dasharray:6 5":""}"></path>`;
+    if(se.end){const p=se.pts[se.pts.length-1];s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" style="fill:${se.c}"></circle>`}});
+  el.innerHTML=s+"</svg>"}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1))),m=x/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+const crf=v=>v>=1e7?(v/1e7).toFixed(v%1e7?1:0)+" cr":v>=1e5?(v/1e5).toFixed(0)+" L":String(v);
+
+
+/* ================= HELPERS ================= */
+const r2=x=>Math.round(x*100)/100;
+const barRow=(l,w,c,v,mark)=>`<div><span>${l}</span><span class="t"><i style="width:${Math.max(0,Math.min(1,w))*100}%;background:${c}"></i>${mark!=null?`<s style="left:calc(${Math.max(0,Math.min(1,mark))*100}% - 1px)"></s>`:""}</span><span class="num mono">${v}</span></div>`;
+function bindIn(map,st,key,fn){Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(!el)return;el.addEventListener("input",()=>{st[k]=parse(el.value);store.set(key,st);fn()});if(el.inputMode==="numeric")el.addEventListener("blur",()=>{el.value=fmt(st[k])})})}
+const putIn=(map,st)=>Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(el)el.value=el.inputMode==="numeric"?fmt(st[k]):st[k]});
+const pct1=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1)+"%";
+const sgn=n=>(n<0?"−":"+")+inr(Math.abs(n)).replace("−","");
+const nf=(n,d=0)=>isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d}):"–";
+/* line chart with a floating y-axis */
+function lineChart2(el,series,o){const W=760,H=o.h||280,L=64,R=16,T=14,B=34;const all=series.flatMap(s=>s.pts);
+  const x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0]));let lo=Math.min(...all.map(p=>p[1])),hi=Math.max(...all.map(p=>p[1]));if(o.y0!=null)lo=Math.min(lo,o.y0);if(o.y1!=null)hi=Math.max(hi,o.y1);
+  const step=niceStep((hi-lo||hi||1)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi=lo+step;
+  const X=x=>L+(x-x0)/(x1-x0||1)*(W-L-R),Y=y=>T+(1-(y-lo)/(hi-lo))*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||"Chart")}">`;
+  for(let v=lo;v<=hi+step/1e6;v+=step)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"></line><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${o.yf(v)}</text>`;
+  const xt=o.xstep||1;for(let x=Math.ceil(x0/xt)*xt;x<=x1;x+=xt)s+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle">${o.xf?o.xf(x):x}</text>`;
+  s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"></line>`;
+  series.forEach(se=>{if(!se.pts.length)return;s+=`<path class="ln" d="${se.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ")}" style="stroke:${se.c}${se.dash?";stroke-dasharray:6 5":""}${se.w?";stroke-width:"+se.w:""}"></path>`;
+    if(se.dots)se.pts.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" style="fill:${se.c}"></circle>`})});
+  el.innerHTML=s+"</svg>"}
+const lk=v=>v>=1e7?(v/1e7).toFixed(2)+" cr":(v/1e5).toFixed(v%1e5?1:0)+" L";
+
+/* ================= OVERVIEW ================= */
+const LOOP=[["Measure","Ch 9","Quantify return, risk and allocation against benchmarks and the client's plan: the diagnostic check.","learn"],["Diagnose","drift?","Has the mix drifted, has the client changed, has a holding deteriorated? Time-based or threshold-based triggers decide when to look.","triggers"],["Revise","§10.3","Take the corrective action with a predetermined rule: constant or variable, rupee value or ratio, plus RCA for new money.","plans"],["Report","§10.4","Explain where the portfolio is, how it got there and what must happen next, in a report the client can act on.","report"]];
+let loopI=store.get("loop",2);
+function drawLoop(){const W=420,H=330,cx=210,cy=165,R=112,cols=["#2D5F86","#7D6A1E","#2C7A4B","#7A3E2E"];
+  const pos=LOOP.map((_,i)=>{const a=-Math.PI/2+i*Math.PI/2;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Feedback loop: measure, diagnose, revise, report"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--muted)"></path></marker></defs>`;
+  for(let i=0;i<4;i++){const a0=-Math.PI/2+i*Math.PI/2+0.42,a1=a0+Math.PI/2-0.84;s+=`<path class="arc" d="M${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)} A${R},${R} 0 0 1 ${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)}" marker-end="url(#ah)"></path>`}
+  s+=`<text class="lbl" x="${cx}" y="${cy-4}" text-anchor="middle" style="fill:var(--muted)">active wealth</text><text class="lbl" x="${cx}" y="${cy+12}" text-anchor="middle" style="fill:var(--muted)">management</text>`;
+  LOOP.forEach((l,i)=>{const[x,y]=pos[i];s+=`<g class="nd${i===loopI?" on":""}" data-loop="${i}" role="button" tabindex="0" aria-label="${l[0]}"><circle cx="${x}" cy="${y}" r="44" style="fill:${cols[i]}"></circle><text x="${x}" y="${y+2}" text-anchor="middle">${l[0]}</text><text class="sm" x="${x}" y="${y+18}" text-anchor="middle">${l[1]}</text></g>`});
+  $("#loop").innerHTML=s+"</svg>";const l=LOOP[loopI];$("#loop-note").innerHTML=`<b>${l[0]}.</b> ${l[2]} <button class="btn sm" data-go="${l[3]}" style="margin-left:6px">Open →</button>`}
+$("#loop").addEventListener("click",e=>{const g=e.target.closest("[data-loop]");if(g){loopI=+g.dataset.loop;store.set("loop",loopI);drawLoop()}});
+$("#loop").addEventListener("keydown",e=>{const g=e.target.closest("[data-loop]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();loopI=+g.dataset.loop;drawLoop()}});
+drawLoop();
+$("#ov-bars").innerHTML=[["Buy and hold",1200000],["RCA",1215000],["CRP",1226815],["CRVP",1280000],["VRP",1310400],["VRVP",1370000]].map(r=>barRow(r[0],(r[1]-1100000)/300000,r[0]==="Buy and hold"?"var(--muted)":"var(--brass)",r[1]===1200000?"₹12.00 L":"+"+inr(r[1]-1200000))).join("")+`<small style="color:var(--muted);font-size:12px">Final value of ₹12 lakh; bars start at ₹11 lakh.</small>`;
+$("#triad").innerHTML=[["Why","§10.1","Drift, risk control, changed goals, markets and the economy, weak holdings, life events."],["When","§10.2","At fixed intervals, when a band is breached, when the client's life changes, when a holding disappoints."],["How","§10.3","Formula plans: CRVP, CRP, VRVP, VRP, and RCA for new money. Rules, not forecasts."]].map(t=>`<div><span class="mono" style="font-size:11px;color:var(--brass-ink)">${t[1]}</span><b>${t[0]}?</b><span>${t[2]}</span></div>`).join("");
+$("#cmtList").innerHTML=CMTS.map(c=>`<aside class="cmt"><span class="h">✎ ${c.t}</span>${c.b} <a href="#learn" data-jump="${c.sec}" style="color:var(--info);font-weight:600;white-space:nowrap">See it in the chapter →</a></aside>`).join("");
+
+/* ================= FORMULA PLAN ENGINE ================= */
+const PLANS={crvp:["10.3.1","CRVP","Constant Rupee Value Plan","Keep a fixed rupee amount in equity"],crp:["10.3.2","CRP","Constant Ratio Plan","Keep a fixed equity : debt ratio"],vrvp:["10.3.3","VRVP","Variable Rupee Value Plan","Rupee target moves with the market"],vrp:["10.3.4","VRP","Variable Ratio Plan","Equity % moves with the market"],rca:["10.3.5","RCA","Rupee Cost Averaging","Fixed amount, regular intervals"]};
+const PL0={plan:"crvp",path:[100,125,100,80,100],c:1200000,eq:800000,rp:[2,1],vv:{hi:125,lo:80,th:600000,tm:800000,tl:1000000},vr:{hi:125,lo:80,wh:50,wm:66.67,wl:80},dr:0,tc:0};
+const snap=w=>Math.abs(w-66.67)<0.006?2/3:Math.abs(w-33.33)<0.006?1/3:w/100;
+function runPlan(plan,o){const P=o.path.filter(p=>p>0);const n=P.length;const rows=[];let cost=0,trades=0,ex=false;
+  const bh=o.c/P[0];
+  if(plan==="rca"){const k=Math.max(1,n-1),amt=o.c/k;let sh=0,cash=o.c,inv=0;
+    for(let i=0;i<n;i++){if(i>0)cash*=1+o.dr/100;let b=0;if(i<k){const a=Math.min(amt,cash);const c0=a*o.tc/100;b=(a-c0)/P[i];sh+=b;cash-=a;inv+=a;cost+=c0;trades++}
+      rows.push({i,p:P[i],inv:i<k?amt:0,b,sh,cum:inv,cash,tot:sh*P[i]+cash,bh:bh*P[i]})}
+    return{rows,final:rows[n-1].tot,bh:bh*P[n-1],cost,trades,sh,avg:inv/(sh||1)}}
+  const zone=p=>p>=o.hi?"h":p<=o.lo?"l":"m";
+  const tgt=(p,E,D)=>plan==="crvp"?o.eq:plan==="crp"?(E+D)*o.rp[0]/(o.rp[0]+o.rp[1]):plan==="vrvp"?{h:o.vv.th,m:o.vv.tm,l:o.vv.tl}[zone(p)]:(E+D)*snap({h:o.vr.wh,m:o.vr.wm,l:o.vr.wl}[zone(p)]);
+  let E0=tgt(P[0],0,o.c);if(plan==="crp"||plan==="vrp")E0=tgt(P[0],o.c,0);E0=Math.min(E0,o.c);
+  let sh=E0/P[0],D=o.c-E0;rows.push({i:0,p:P[0],sb:0,eb:0,db:o.c,tb:o.c,t:E0,tr:E0,sa:sh,ea:E0,da:D,tot:o.c,bh:o.c,start:1});
+  for(let i=1;i<n;i++){D*=1+o.dr/100;const sb=sh,E=sh*P[i],db=D,T0=tgt(P[i],E,D);let T=T0;
+    if(T-E>D){T=E+Math.max(0,D);ex=true}
+    const tr=T-E,c0=Math.abs(tr)*o.tc/100;if(Math.abs(tr)>0.5){trades++;cost+=c0}
+    sh=T/P[i];D=D-tr-c0;rows.push({i,p:P[i],sb,eb:E,db,tb:E+db,t:T0,tr,sa:sh,ea:T,da:D,tot:T+D,bh:bh*P[i],capped:T!==T0})}
+  return{rows,final:rows[n-1].tot,bh:bh*P[n-1],cost,trades,sh,ex}}
+
+/* ================= FORMULA PLAN LAB ================= */
+let PL=Object.assign(JSON.parse(JSON.stringify(PL0)),store.get("plan",{}));
+const PPRE={book:["Book path",[100,125,100,80,100]],long:["Two cycles",[100,125,100,80,100,125,100,80,100]],bull:["Bull run",[100,110,125,140,160]],bear:["Bear slide",[100,90,80,70,60]],v:["Fall and recover",[100,80,60,80,100]]};
+$("#p-tabs").innerHTML=Object.entries(PLANS).map(([k,p])=>`<button class="step" role="tab" data-pt="${k}" style="font:inherit;color:inherit"><span class="mono">${p[0]}</span><b>${p[1]}</b><small style="color:var(--muted);font-size:12px">${p[3]}</small></button>`).join("");
+$("#p-presets").innerHTML=Object.entries(PPRE).map(([k,p])=>`<button class="btn sm" data-pp="${k}">${p[0]}</button>`).join("");
+function renderPath(){$("#p-path").innerHTML=PL.path.map((v,i)=>`<input data-pi="${i}" value="${v}" inputmode="decimal" aria-label="Price at review ${i}">`).join("")+`<button class="btn sm ghost" id="p-add" aria-label="Add a review">+</button>${PL.path.length>2?`<button class="btn sm ghost" id="p-del" aria-label="Remove last review">−</button>`:""}`}
+function renderRule(){const k=PL.plan;$("#p-eqw").hidden=k!=="crvp";let h="";
+  if(k==="crvp")h=`<p style="font-size:13.5px;color:var(--muted)">Rule: at every review, bring equity back to the starting rupee value. Excess goes to debt; a shortfall is funded from debt.</p>`;
+  else if(k==="crp")h=`<div class="field-row"><div class="field"><label for="p-re">Equity parts</label><input id="p-re" value="${PL.rp[0]}" inputmode="decimal"></div><div class="field"><label for="p-rd2">Debt parts</label><input id="p-rd2" value="${PL.rp[1]}" inputmode="decimal"></div></div><p style="font-size:13.5px;color:var(--muted)">Rule: restore equity to ${pc(PL.rp[0]/(PL.rp[0]+PL.rp[1]),2)} of the total at every review.</p>`;
+  else if(k==="vrvp"||k==="vrp"){const R=k==="vrvp"?PL.vv:PL.vr,u=k==="vrvp",f=u?(a=>fmt(a)):(a=>a);h=`<div class="tbl-wrap"><table class="ed"><tr><th>Zone</th><th>Price</th><th>Equity target ${u?"(₹)":"(%)"}</th></tr><tr><td><b>High</b></td><td><input data-z="hi" value="${R.hi}" inputmode="decimal" aria-label="High zone price"></td><td><input data-z="${u?"th":"wh"}" value="${f(u?R.th:R.wh)}" inputmode="${u?"numeric":"decimal"}" aria-label="High zone target"></td></tr><tr><td><b>Normal</b></td><td class="n">between</td><td><input data-z="${u?"tm":"wm"}" value="${f(u?R.tm:R.wm)}" inputmode="${u?"numeric":"decimal"}" aria-label="Normal zone target"></td></tr><tr><td><b>Low</b></td><td><input data-z="lo" value="${R.lo}" inputmode="decimal" aria-label="Low zone price"></td><td><input data-z="${u?"tl":"wl"}" value="${f(u?R.tl:R.wl)}" inputmode="${u?"numeric":"decimal"}" aria-label="Low zone target"></td></tr></table></div><p style="font-size:13.5px;color:var(--muted)">Price at or above the high level, or at or below the low level, switches the target. Higher market → ${u?"smaller rupee target":"lower equity %"}; lower market → ${u?"larger":"higher"}.</p>`}
+  else h=`<p style="font-size:13.5px;color:var(--muted)">Rule: split the corpus into ${Math.max(1,PL.path.length-1)} equal instalments of ${inr(PL.c/Math.max(1,PL.path.length-1))}, invested at the first ${Math.max(1,PL.path.length-1)} prices; value at the last price. Cash waiting to be invested earns the debt return.</p>`;
+  $("#p-rule").innerHTML=h}
+function setPlan(k){PL.plan=k;store.set("plan",PL);$$("#p-tabs .step").forEach(b=>{const on=b.dataset.pt===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});const p=PLANS[k];$("#p-eyebrow").textContent=`§${p[0]} · Anuj's case`;$("#p-title").textContent=p[2];$("#p-lg").textContent=p[1];renderRule();calcPL()}
+function calcPL(){const k=PL.plan,o=Object.assign({},PL,{hi:(k==="vrp"?PL.vr:PL.vv).hi,lo:(k==="vrp"?PL.vr:PL.vv).lo}),R=runPlan(k,o),rs=R.rows,gain=R.final-R.bh;
+  $("#p-stats").innerHTML=`<div class="stat"><small>${PLANS[k][1]} final value</small><b>${inr(R.final)}</b></div><div class="stat"><small>vs buy and hold (${inr(R.bh)})</small><b style="color:${gain>=0?"var(--ok)":"var(--bad)"}">${sgn(gain)}</b></div>`+(k==="rca"?`<div class="stat"><small>Average cost per share</small><b>₹${R.avg.toFixed(2)}</b><small>average price paid ₹${(rs.slice(0,Math.max(1,rs.length-1)).reduce((a,r)=>a+r.p,0)/Math.max(1,rs.length-1)).toFixed(2)}</small></div>`:`<div class="stat"><small>Trades · costs</small><b>${R.trades} · ${inr(R.cost)}</b></div>`);
+  if(k==="rca"){$("#p-tbl").innerHTML=`<thead><tr><th>Review</th><th>Price</th><th>Invested</th><th>Shares bought</th><th>Total shares</th><th>Invested so far</th><th>Cash waiting</th><th>RCA value</th><th>Buy &amp; hold</th></tr></thead><tbody>${rs.map(r=>`<tr><td class="n">${r.i?("Q"+r.i):"Start"}</td><td class="n">₹${nf(r.p,2)}</td><td class="n">${r.inv?inr(r.inv):"–"}</td><td class="n">${r.b?nf(r.b,2):"–"}</td><td class="n">${nf(r.sh,2)}</td><td class="n">${inr(r.cum)}</td><td class="n">${inr(r.cash)}</td><td class="n"><b>${inr(r.tot)}</b></td><td class="n">${inr(r.bh)}</td></tr>`).join("")}</tbody>`}
+  else $("#p-tbl").innerHTML=`<thead><tr><th>Review</th><th>Price</th><th>Shares before</th><th>Equity before</th><th>Debt before</th><th>Equity target</th><th>Action</th><th>Shares after</th><th>Equity after</th><th>Debt after</th><th>${PLANS[k][1]} total</th><th>Buy &amp; hold</th></tr></thead><tbody>${rs.map(r=>`<tr${r.capped?' style="color:var(--bad)"':""}><td class="n">${r.i?("Q"+r.i):"Start"}</td><td class="n">₹${nf(r.p,2)}</td><td class="n">${r.start?"–":nf(r.sb,0)}</td><td class="n">${r.start?"–":inr(r.eb)}</td><td class="n">${inr(r.db)}</td><td class="n">${inr(r.t)}</td><td class="n">${r.start?"Invest":Math.abs(r.tr)<0.5?"None":(r.tr>0?"Buy ":"Sell ")+nf(Math.abs(r.tr)/r.p,0)+" sh"}${r.capped?" (reserve exhausted)":""}</td><td class="n">${nf(r.sa,0)}</td><td class="n">${inr(r.ea)}</td><td class="n">${inr(r.da)}</td><td class="n"><b>${inr(r.tot)}</b></td><td class="n">${inr(r.bh)}</td></tr>`).join("")}</tbody>`;
+  lineChart2($("#p-chart"),[{pts:rs.map(r=>[r.i,r.bh]),c:"var(--muted)",dash:1,dots:1},{pts:rs.map(r=>[r.i,k==="rca"?r.sh*r.p:r.ea]),c:"var(--info)",dots:1},{pts:rs.map(r=>[r.i,r.tot]),c:"var(--brass)",w:3,dots:1}],{yf:lk,label:"Plan value against buy and hold",xf:x=>x?"Q"+x:"Start",h:250});
+  const isBook=JSON.stringify(PL.path)===JSON.stringify(PL0.path)&&PL.c===1200000&&PL.dr===0&&PL.tc===0;
+  const book={crvp:[1280000,"₹12,80,000"],crp:[1226815,"₹12,26,815"],vrvp:[1370000,"₹13,70,000"],vrp:[1310400,"₹13,10,400"],rca:[1215000,"₹12,15,000"]}[k];
+  const up=R.bh>PL.c*1.05,down=R.bh<PL.c*0.95;
+  $("#p-note").innerHTML=(isBook?`<b>Matches the book:</b> ${PLANS[k][2]} ends at ${book[1]}, ${sgn(book[0]-1200000)} over buy-and-hold, though the price ends where it began. `:"")+
+   (k==="rca"?`Each instalment buys more shares when the price is low, so the average cost (₹${R.avg.toFixed(2)}) sits below the simple average of the prices paid. ${down?"In a falling market RCA keeps buying cheaper units; the anxiety is real, but every fall lowers the break-even price.":up?"In a steadily rising market the lump sum invested at once wins, because RCA keeps money waiting in cash.":""}`:
+   `${up?"In a trending rise the plan keeps selling the winner, so buy-and-hold pulls ahead: discipline costs upside.":down?"In a prolonged fall the plan keeps buying from the debt reserve"+(R.ex?", until the reserve runs out (red rows).":"."):"On a path that swings and comes back, selling after rises and buying after falls turns volatility into gains."} ${R.cost?`Trading costs took ${inr(R.cost)}.`:""}`);
+  $("#p-cmt").innerHTML=k==="crp"?C("crp"):k==="vrp"?C("vrp"):k==="rca"?C("rca"):""}
+renderPath();putIn({"p-c":"c","p-eq":"eq","p-dr":"dr","p-tc":"tc"},PL);bindIn({"p-c":"c","p-eq":"eq","p-dr":"dr","p-tc":"tc"},PL,"plan",()=>{calcPL();if(PL.plan==="rca")renderRule()});
+$("#p-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(b)setPlan(b.dataset.pt)});
+$("#p-presets").addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(b){PL.path=PPRE[b.dataset.pp][1].slice();store.set("plan",PL);renderPath();renderRule();calcPL()}});
+$("#p-path").addEventListener("input",e=>{const el=e.target.closest("[data-pi]");if(el){const v=parse(el.value);if(v>0){PL.path[+el.dataset.pi]=v;store.set("plan",PL);calcPL()}}});
+$("#p-path").addEventListener("click",e=>{if(e.target.closest("#p-add")){PL.path.push(PL.path[PL.path.length-1]);store.set("plan",PL);renderPath();renderRule();calcPL()}else if(e.target.closest("#p-del")){PL.path.pop();store.set("plan",PL);renderPath();renderRule();calcPL()}});
+$("#p-rule").addEventListener("input",e=>{const el=e.target;if(el.id==="p-re")PL.rp[0]=parse(el.value);else if(el.id==="p-rd2")PL.rp[1]=parse(el.value);else if(el.dataset.z){const R=PL.plan==="vrp"?PL.vr:PL.vv;R[el.dataset.z]=parse(el.value)}else return;store.set("plan",PL);calcPL()});
+setPlan(PL.plan);
+
+/* ================= STRATEGY ARENA ================= */
+const ASCN={book:["Anuj's path",[100,125,100,80,100]],tp3:["TP3: volatile, ends flat",[100,125,100,80,100,125,100,80,100]],bull:["Steady bull run",[100,110,125,140,160]],bear:["Prolonged fall",[100,90,80,70,60]],v:["Crash and recovery",[100,80,60,80,100]]};
+const ACOL={bh:"var(--muted)",crvp:"var(--brass)",crp:"var(--info)",vrvp:"var(--ok)",vrp:"var(--warn)",rca:"var(--ink)"};
+let AR=Object.assign({scn:"book",path:ASCN.book[1].slice()},store.get("arena",{}));
+$("#ar-scn").innerHTML=Object.entries(ASCN).map(([k,v])=>`<button data-v="${k}">${v[0].split(":")[0]}</button>`).join("");
+function calcAR(){const P=AR.path.filter(p=>p>0);if(P.length<2)return;segSet("#ar-scn",AR.scn);$("#ar-title").textContent=(ASCN[AR.scn]||["Custom path"])[0];
+  const base=Object.assign({},PL0,{path:P,hi:125,lo:80});const res=Object.keys(PLANS).map(k=>{const r=runPlan(k,base);const tots=r.rows.map(x=>x.tot);let pk=tots[0],dd=0;tots.forEach(v=>{pk=Math.max(pk,v);dd=Math.min(dd,v/pk-1)});return{k,n:PLANS[k][2],f:r.final,r,dd,ex:r.ex}});
+  const bhv=P.map(p=>1200000/P[0]*p);let pk=bhv[0],bdd=0;bhv.forEach(v=>{pk=Math.max(pk,v);bdd=Math.min(bdd,v/pk-1)});
+  const all=res.concat([{k:"bh",n:"Buy and hold",f:bhv[bhv.length-1],dd:bdd}]).sort((a,b)=>b.f-a.f);
+  const mx=Math.max(...all.map(a=>a.f)),mn=Math.min(...all.map(a=>a.f)),lo=Math.min(mn*0.95,1200000*0.9);
+  $("#ar-bars").innerHTML=all.map(a=>barRow(a.k==="bh"?"Buy & hold":PLANS[a.k][1],(a.f-lo)/(mx-lo||1),ACOL[a.k],lk(a.f))).join("")+`<small style="color:var(--muted);font-size:12px">Final value of ₹12 lakh, book rules. Bars start at ${lk(lo)}.</small>`;
+  lineChart2($("#ar-chart"),[{pts:bhv.map((v,i)=>[i,v]),c:ACOL.bh,dash:1}].concat(res.map(r=>({pts:r.r.rows.map(x=>[x.i,x.tot]),c:ACOL[r.k]}))),{yf:lk,label:"Every plan's value along the path",xf:x=>x?"Q"+x:"0",h:260});
+  $("#ar-legend").innerHTML=Object.entries(ACOL).map(([k,c])=>`<span><i style="background:${c}"></i>${k==="bh"?"Buy & hold":PLANS[k][1]}</span>`).join("");
+  $("#ar-cmp").innerHTML=`<tr><th>Rank</th><th>Strategy</th><th>Final value</th><th>vs buy &amp; hold</th><th>Worst fall from a peak</th><th>Note</th></tr>`+all.map((a,i)=>`<tr><td class="n">${i+1}</td><td><b>${a.n}</b></td><td class="n">${inr(a.f)}</td><td class="n" style="color:${a.f-bhv[bhv.length-1]>=0?"var(--ok)":"var(--bad)"}">${a.k==="bh"?"–":sgn(a.f-bhv[bhv.length-1])}</td><td class="n">${pc(a.dd,1)}</td><td style="font-size:13px">${a.ex?"Debt reserve ran out":a.k==="rca"?"Accumulation, not revision":""}</td></tr>`).join("");
+  const four=all.filter(a=>["crvp","crp","vrvp","vrp"].includes(a.k)),best=four[0],worst=four[four.length-1],end=P[P.length-1],st=P[0];
+  $("#ar-note").innerHTML=`<b>Among the four revision plans, ${PLANS[best.k][1]} finishes first and ${PLANS[worst.k][1]} last.</b> `+(Math.abs(end-st)/st<0.05?"The market ends where it began, so all gains come from trading the swings. "+(["vrvp","vrp"].includes(best.k)?"The variable plans trade hardest (VRVP shifts whole rupee targets, VRP shifts the ratio), so they harvest most; CRP harvests least because its equity target floats up and down with the total portfolio.":"Here the fall ran below the variable rules' low zone, so they committed their debt reserve early"+(four.some(a=>a.ex)?" and ran out of it (see the Note column)":"")+"; the fixed-rupee rule kept enough in reserve to keep buying all the way down."):end>st?"The market trends up: every rule that sells strength gives up return, and the variable plans give up most because they cut equity the furthest.":"The market trends down: the plans keep buying from the debt reserve; the variable plans buy hardest and can exhaust it, which is the bear-market risk the chapter warns about.")+` Lower drawdown, not just higher return, is part of the case for a rule.`}
+$("#ar-scn").addEventListener("click",e=>{const b=e.target.closest("button");if(b){AR.scn=b.dataset.v;AR.path=ASCN[AR.scn][1].slice();$("#ar-path").value=AR.path.join(", ");store.set("arena",AR);calcAR()}});
+$("#ar-path").addEventListener("input",e=>{const p=e.target.value.split(/[,\s]+/).map(parse).filter(x=>x>0);if(p.length>=2){AR.path=p;AR.scn="custom";store.set("arena",AR);calcAR()}});
+$("#ar-path").value=AR.path.join(", ");calcAR();
+
+/* ================= DRIFT & TRIGGERS ================= */
+let DR=Object.assign({v:1000000,w:60,re:25,rd:0},store.get("drift",{}));const DRM={"dr-v":"v","dr-w":"w","dr-re":"re","dr-rd":"rd"};
+function calcDR(){const E=DR.v*DR.w/100,D=DR.v-E,E1=E*(1+DR.re/100),D1=D*(1+DR.rd/100),T=E1+D1,w1=E1/T,tr=E1-T*DR.w/100,need=(DR.w>=75?NaN:3*D1/E-1);
+  $("#dr-rev").textContent=pct1(DR.re);$("#dr-rdv").textContent=pct1(DR.rd);
+  $("#dr-bars").innerHTML=barRow("Equity now",w1,"var(--brass)",pc(w1,1),DR.w/100)+barRow("Bonds now",1-w1,"var(--info)",pc(1-w1,1),1-DR.w/100)+`<small style="color:var(--muted);font-size:12px">Black tick = target. A ±5-point band would allow ${DR.w-5}–${DR.w+5}% equity.</small>`;
+  $("#dr-steps").innerHTML=`<span>Equity ${inr(E)} × (1 ${DR.re<0?"−":"+"} ${Math.abs(DR.re)}%) = ${inr(E1)}; bonds ${inr(D)} → ${inr(D1)}</span><span>New equity weight = ${inr(E1)} ÷ ${inr(T)} = <b>${pc(w1,1)}</b> (drift ${pct1(w1*100-DR.w).replace("%","")} points)</span><span>Rebalance to ${DR.w}%: ${Math.abs(tr)<1?"no trade":`${tr>0?"sell":"buy"} <b>${inr(Math.abs(tr))}</b> of equity`}</span>${isFinite(need)?`<span>Equity return needed to reach 75/25 with these bond returns: <b>${pct1(need*100)}</b></span>`:""}`;
+  const out=Math.abs(w1*100-DR.w)>5;
+  $("#dr-note").innerHTML=`<b>${out?"Outside a ±5-point band: a threshold rule rebalances now.":"Inside a ±5-point band: a threshold rule waits."}</b> ${w1*100>DR.w?`The portfolio now carries more equity risk than the client chose; rebalancing sells high and buys low.`:w1*100<DR.w?`Equity is underweight after a fall; rebalancing means buying what has just dropped, which takes discipline.`:""}`}
+putIn(DRM,DR);bindIn(DRM,DR,"drift",calcDR);calcDR();$("#dr-cmt").innerHTML=C("drift");
+
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const TGS={vol:[7,0.006,0.065],bull:[11,0.016,0.03],crash:[5,0,0.03]};
+const tgPath=k=>{const[s,m,sd]=TGS[k],r=mulberry(s);return Array.from({length:36},(_,i)=>k==="crash"?(i<6?-0.06:0.022)+gauss(r)*sd:m+gauss(r)*sd)};
+let TG=Object.assign({scn:"vol",w:60,b:5,c:0.5,v:1000000},store.get("trig",{}));const TGM={"tg-w":"w","tg-b":"b","tg-c":"c","tg-v":"v"};
+function simTG(rets,pol){const w=TG.w/100,rd=0.0055;let E=TG.v*w,D=TG.v-E,n=0,turn=0,cost=0,mx=w,mn=w,sd=0;const ws=[[0,w*100]];
+  rets.forEach((r,i)=>{E*=1+r;D*=1+rd;const t=E+D,cw=E/t,m=i+1;let reb=false;
+    if(pol.t==="time")reb=m%pol.k===0;else if(pol.t==="band")reb=Math.abs(cw-w)*100>pol.b;
+    mx=Math.max(mx,cw);mn=Math.min(mn,cw);sd+=Math.abs(cw-w);
+    if(reb){const tr=Math.abs(E-t*w),c0=tr*TG.c/100;n++;turn+=tr;cost+=c0;E=(t-c0)*w;D=(t-c0)-E}ws.push([m,E/(E+D)*100])});
+  return{n,turn,cost,fin:E+D,mx,mn,avg:sd/rets.length,ws}}
+function calcTG(){segSet("#tg-scn",TG.scn);const rets=tgPath(TG.scn);
+  const pols=[["Never rebalance",{t:"none"}],["Annual (time-based)",{t:"time",k:12}],["Quarterly (time-based)",{t:"time",k:3}],["Threshold ±2 points",{t:"band",b:2}],[`Threshold ±${TG.b} points`,{t:"band",b:TG.b}]];
+  if(TG.b===2)pols.pop();
+  const R=pols.map(p=>[p[0],simTG(rets,p[1])]);
+  const cols=["var(--muted)","var(--info)","var(--ok)","var(--bad)","var(--brass)"];
+  lineChart2($("#tg-chart"),[{pts:[[0,TG.w+TG.b],[36,TG.w+TG.b]],c:"var(--line)",dash:1},{pts:[[0,TG.w-TG.b],[36,TG.w-TG.b]],c:"var(--line)",dash:1}].concat(R.map((r,i)=>({pts:r[1].ws,c:cols[i],w:i===R.length-1?3:2}))),{yf:v=>v.toFixed(0)+"%",label:"Equity weight month by month under each policy",xstep:6,xf:x=>"m"+x,h:250});
+  $("#tg-legend").innerHTML=R.map((r,i)=>`<span><i style="background:${cols[i]}"></i>${r[0]}</span>`).join("")+`<span><i style="background:var(--line)"></i>±${TG.b}-point band</span>`;
+  const best=R.reduce((a,b)=>b[1].fin>a[1].fin?b:a);
+  $("#tg-tbl").innerHTML=`<tr><th>Policy</th><th>Rebalances</th><th>Turnover</th><th>Costs</th><th>Equity range</th><th>Average drift</th><th>Value after 3 years</th></tr>`+R.map(r=>`<tr${r===R[R.length-1]?' style="background:var(--brass-soft)"':""}><td><b>${r[0]}</b></td><td class="n">${r[1].n}</td><td class="n">${inr(r[1].turn)}</td><td class="n">${inr(r[1].cost)}</td><td class="n">${(r[1].mn*100).toFixed(1)}–${(r[1].mx*100).toFixed(1)}%</td><td class="n">${(r[1].avg*100).toFixed(1)} pts</td><td class="n">${inr(r[1].fin)}</td></tr>`).join("");
+  const nar=R.find(r=>r[0].includes("±2")),wide=R[R.length-1],none=R[0];
+  $("#tg-note").innerHTML=`<b>Precision has a price.</b> The ±2-point band rebalanced ${nar[1].n} times and paid ${inr(nar[1].cost)} in costs${TG.b!==2?`; ±${TG.b} rebalanced ${wide[1].n} times for ${inr(wide[1].cost)}`:""}. Never rebalancing let equity wander between ${(none[1].mn*100).toFixed(0)}% and ${(none[1].mx*100).toFixed(0)}%, which is the risk the client never agreed to${none[1].fin>=best[1].fin-1?"; it ended highest only because it carried that extra equity risk through a rising stretch":""}. Real costs also include tax on realised short-term gains, so a sensible band is wide enough to ignore noise and narrow enough to keep risk on target. Synthetic monthly returns, 0.55% a month on bonds; costs at ${TG.c}% of the amount traded.`}
+putIn(TGM,TG);bindIn(TGM,TG,"trig",calcTG);
+$("#tg-scn").addEventListener("click",e=>{const b=e.target.closest("button");if(b){TG.scn=b.dataset.v;store.set("trig",TG);calcTG()}});
+calcTG();
+
+/* ================= REPORT STUDIO ================= */
+const RH=[
+ ["profile","Client profile summary","where","Anuj, 40 · moderately aggressive · horizon 15+ years · emergency fund held separately · constraint: quarterly reviews only, rule-based revision (CRVP, equity target ₹8,00,000)."],
+ ["snap","Portfolio snapshot","where",null],["alloc","Asset allocation &amp; diversification","where",null],["perf","Performance analysis","how",null],
+ ["cash","Cash flow &amp; transactions","how",null],["risk","Risk dashboard","where",null],["goal","Goal progress tracking","where",null],
+ ["tax","Tax efficiency summary","next","Realised short-term gain ₹40,000 (Q1: 1,600 shares sold at ₹125, bought at ₹100). The Q4 sale of 2,000 shares at ₹100 is matched first-in-first-out at ₹100 cost: no gain. Estimated tax at the 20% short-term rate on listed equity: ₹8,000 plus cess. The case itself ignores taxes; a real report must not. Harvesting: none needed; the ₹80 lot carries an unrealised gain of ₹40,000."],
+ ["hold","Holdings &amp; positions","where",null],["comm","Advisor commentary","how","The share price ended the year exactly where it began (₹100), so a buy-and-hold investor earned nothing. The CRVP rule sold after the rise to ₹125 and bought after the falls to ₹100 and ₹80, adding ₹80,000 without any forecast. Volatility worked for us this year; in a strong trend the rule would lag, and that is acceptable for the risk it removes."],
+ ["act","Recommended actions","next","1. Keep the ₹8,00,000 equity target for the next four quarters. 2. The debt reserve (₹4,80,000) covers one fall to about ₹40 before it runs out: review the target if the price breaks below ₹60. 3. Book ₹8,000 for tax in the next advance-tax instalment. 4. Re-confirm risk profile and goals at the annual review."],
+ ["disc","Compliance &amp; disclosures","trust","Values exclude fees and taxes, as in the textbook case. Returns are simple value changes with no external cash flows. Past results on one price path do not predict future results. Formula plans do not guarantee superior returns."]];
+const NOISE=[["n1","Daily price history for every holding"],["n2","Every historical transaction since inception"],["n3","Full financial statements of each company"],["n4","Dozens of ratios without interpretation"]];
+const RPRE={ess:["Essential",["profile","snap","alloc","perf","risk","goal","comm","act","disc"]],all:["All twelve",RH.map(r=>r[0])],dump:["Data dump (TP1)",RH.map(r=>r[0]).concat(NOISE.map(n=>n[0]))],thin:["Statement only",["snap","hold"]]};
+let RP=new Set(store.get("report",RPRE.ess[1]));
+$("#rp-presets").innerHTML=Object.entries(RPRE).map(([k,p])=>`<button class="btn sm" data-rp="${k}">${p[0]}</button>`).join("");
+$("#rp-chk").innerHTML=RH.map(r=>`<label><input type="checkbox" data-rh="${r[0]}"> ${r[1]}</label>`).join("")+NOISE.map(n=>`<label style="color:var(--muted)"><input type="checkbox" data-rh="${n[0]}"> ${n[1]}</label>`).join("");
+const QL={where:"Where are we today?",how:"How did we get here?",next:"What must we do next?",trust:"Trust and compliance"};
+const RB={
+ snap:()=>`<div class="grid4"><div class="stat"><small>Total value</small><b>₹12,80,000</b></div><div class="stat"><small>Net gain this year</small><b style="color:var(--ok)">+₹80,000</b></div><div class="stat"><small>Return since start</small><b>+6.67%</b></div><div class="stat"><small>Cash / debt buffer</small><b>₹4,80,000</b></div></div>`,
+ alloc:()=>`<div class="bars">${barRow("Equity",0.625,"var(--brass)","₹8,00,000")}${barRow("Debt fund",0.375,"var(--info)","₹4,80,000")}</div><p style="font-size:13px;color:var(--muted)">Target: equity fixed at ₹8,00,000 (CRVP) → on target. Equity is 62.5% of the total; single-stock concentration is high, and diversifying the equity sleeve is worth discussing.</p>`,
+ perf:()=>`<div class="tbl-wrap"><table><tr><th>Quarter</th><th>Portfolio</th><th>Benchmark (share price)</th><th>Buy and hold</th></tr><tr><td>Q1</td><td class="n">+16.7%</td><td class="n">+25.0%</td><td class="n">+25.0%</td></tr><tr><td>Q2</td><td class="n">−11.4%</td><td class="n">−20.0%</td><td class="n">−20.0%</td></tr><tr><td>Q3</td><td class="n">−12.9%</td><td class="n">−20.0%</td><td class="n">−20.0%</td></tr><tr><td>Q4</td><td class="n">+18.5%</td><td class="n">+25.0%</td><td class="n">+25.0%</td></tr><tr><td><b>Year</b></td><td class="n"><b>+6.67%</b></td><td class="n"><b>0.0%</b></td><td class="n"><b>0.0%</b></td></tr></table></div><p style="font-size:13px;color:var(--muted)">Worst fall from a peak: portfolio −22.9% (₹14.0 L → ₹10.8 L) vs −36.0% for buy and hold (₹15.0 L → ₹9.6 L).</p>`,
+ cash:()=>`<div class="tbl-wrap"><table><tr><th>Quarter</th><th>Transaction</th><th>Equity ↔ debt</th></tr><tr><td>Q1</td><td>Sold 1,600 shares at ₹125</td><td class="n">₹2,00,000 to debt</td></tr><tr><td>Q2</td><td>Bought 1,600 shares at ₹100</td><td class="n">₹1,60,000 from debt</td></tr><tr><td>Q3</td><td>Bought 2,000 shares at ₹80</td><td class="n">₹1,60,000 from debt</td></tr><tr><td>Q4</td><td>Sold 2,000 shares at ₹100</td><td class="n">₹2,00,000 to debt</td></tr></table></div><p style="font-size:13px;color:var(--muted)">No external contributions or withdrawals; fees nil in this illustration.</p>`,
+ risk:()=>`<div class="grid3"><div class="stat"><small>Equity exposure</small><b>62.5%</b><small>₹8 L fixed by rule</small></div><div class="stat"><small>Liquidity buffer</small><b>₹4.80 L</b><small>covers one fall to ≈ ₹40</small></div><div class="stat"><small>Stress: price −30%</small><b>−₹2.40 L</b><small>portfolio ₹10.40 L before rebalancing</small></div></div>`,
+ goal:()=>`<div class="bars">${barRow("Child's education (8 yrs, ₹25 L)",0.512,"var(--ok)","51% funded")}</div><p style="font-size:13px;color:var(--muted)">Current value ₹12.80 lakh of ₹25 lakh; on track if the portfolio compounds at about 8.7% a year.</p>`,
+ hold:()=>`<div class="tbl-wrap"><table><tr><th>Holding</th><th>Quantity</th><th>Value</th><th>Weight</th></tr><tr><td>Equity shares</td><td class="n">8,000 at ₹100</td><td class="n">₹8,00,000</td><td class="n">62.5%</td></tr><tr><td>Debt fund</td><td class="n">–</td><td class="n">₹4,80,000</td><td class="n">37.5%</td></tr></table></div>`};
+function renderRP(){$$("#rp-chk input").forEach(i=>i.checked=RP.has(i.dataset.rh));
+  const inc=RH.filter(r=>RP.has(r[0])),noise=NOISE.filter(n=>RP.has(n[0]));
+  const cov=q=>inc.filter(r=>r[2]===q).length;
+  $("#rp-q").innerHTML=["where","how","next"].map(q=>`<div class="stat"><small>${QL[q]}</small><b style="color:${cov(q)?"var(--ok)":"var(--bad)"}">${cov(q)?"✓ "+cov(q)+" section"+(cov(q)>1?"s":""):"✗ missing"}</b></div>`).join("");
+  const miss=["where","how","next"].filter(q=>!cov(q));
+  $("#rp-note").innerHTML=noise.length?`<b>Data dump: ${noise.length} raw item${noise.length>1?"s":""} that answer none of the three questions.</b> Honour the request without burying the message: keep the report to the essential sections and move raw data to an appendix or an online portal the client can drill into (TP1).`:miss.length?`<b>Missing: ${miss.map(q=>QL[q].toLowerCase()).join(" and ")}</b> A statement of numbers is not a report; add ${miss.includes("next")?"recommended actions":miss.includes("how")?"performance analysis or commentary":"a snapshot"}.`:inc.length>=12?`<b>Complete.</b> All twelve heads are present; check that the first page still tells the story in a minute.`:`<b>Clear and decision-ready.</b> ${inc.length} sections cover all three questions${RP.has("disc")?" with disclosures":"; add compliance disclosures for regulatory transparency"}.`;
+  $("#rpt").innerHTML=inc.map(r=>`<div class="sec2"><h4>${r[1]} <small>${QL[r[2]]}</small></h4>${RB[r[0]]?RB[r[0]]():`<p style="font-size:14px">${r[3]}</p>`}</div>`).join("")+noise.map(n=>`<div class="sec2" style="opacity:.6"><h4>${n[1]} <small>answers none of the three</small></h4><p style="font-size:13px;color:var(--muted)">[pages of raw data]</p></div>`).join("")||`<p style="color:var(--muted)">Select sections to build the report.</p>`}
+$("#rp-chk").addEventListener("change",e=>{const i=e.target.closest("[data-rh]");if(!i)return;i.checked?RP.add(i.dataset.rh):RP.delete(i.dataset.rh);store.set("report",[...RP]);renderRP()});
+$("#rp-presets").addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(b){RP=new Set(RPRE[b.dataset.rp][1]);store.set("report",[...RP]);renderRP()}});
+$("#rp-print").addEventListener("click",()=>{try{window.print()}catch(e){toast("Printing is not available here")}});
+renderRP();
+$("#rp-plat").innerHTML=`<span style="font-size:13px;color:var(--muted);width:100%">Platforms named in §10.6:</span>`+["MProfit","Invest Plus","Moneycontrol","Portfolio Vista","ET Portfolio","Sharesight","Bubble PPM"].map(n=>`<span class="chip" style="cursor:default">🇮🇳 ${n}</span>`).join("")+["Koyfin","Portfolio Visualizer","Kwanti","YCharts","FactSet"].map(n=>`<span class="chip" style="cursor:default">🌐 ${n}</span>`).join("");
+$("#rp-cmt").innerHTML=C("plat");
+$("#rp-ben").innerHTML=[["Operational efficiency","One system for data, transactions and analytics"],["Better decision quality","Structured multi-source data; evidence over intuition"],["Automation, fewer errors","No manual entry, reconciliation or report assembly"],["Real-time visibility","Live tracking; act before reacting"],["Structured client support","Onboarding and documentation"],["Customisable reporting","Reports tailored to each client"],["Risk monitoring","Volatility, concentration and exposure quantified"],["Scalability","Grow accounts and asset classes without rebuilding"]].map((b,i)=>`<div class="stat"><small class="mono">10.7.${i+1}</small><b style="font-family:var(--f-display);font-size:15px">${b[0]}</b><small>${b[1]}</small></div>`).join("");
+
+/* ================= LOADERS ================= */
+LOADERS.plans=k=>{if(k==="tp4"){PL.path=PPRE.v[1].slice();store.set("plan",PL);renderPath();setPlan("rca")}};
+LOADERS.arena=k=>{if(k==="tp3"){AR.scn="tp3";AR.path=ASCN.tp3[1].slice();$("#ar-path").value=AR.path.join(", ");store.set("arena",AR);calcAR()}};
+LOADERS.triggers=k=>{if(k==="tp5"){Object.assign(TG,{b:5,c:0.5});store.set("trig",TG);putIn(TGM,TG);calcTG()}};
+LOADERS.report=k=>{if(k==="tp1"){RP=new Set(RPRE.dump[1]);store.set("report",[...RP]);renderRP()}};
+/* ================= PRACTICE ================= */
+function renderMCQ(){
+  $("#mcqs").innerHTML=MCQ.map((m,i)=>{const st=mcqState[i];return `<div class="card mcq"><div class="q"><span class="mono" style="color:var(--brass-ink)">Q${i+1}.</span> ${m[0]}</div><div class="opts">${m[1].map((o,j)=>{let cls="";if(st){if(j===m[2])cls="right";else if(j===st.pick)cls="wrong"}return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${st?"disabled":""}><span class="l">${"abcd"[j]}</span><span>${o}</span></button>`}).join("")}</div>${st?`<p class="expl">${st.ok?"Correct.":"Answer: ("+"abcd"[m[2]]+")."} ${m[3]}</p>`:""}</div>`}).join("");
+  const right=Object.values(mcqState).filter(v=>v.ok).length;$("#mcq-score").textContent=right+" / "+MCQ.length;
+  $("#strip").innerHTML=MCQ.map((_,i)=>`<i class="${mcqState[i]?(mcqState[i].ok?"r":"w"):""}"></i>`).join("");updateProgress()}
+$("#mcqs").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const i=+b.dataset.q,j=+b.dataset.o;mcqState[i]={pick:j,ok:j===MCQ[i][2]};store.set("mcq",mcqState);renderMCQ()});
+$("#mcq-reset").onclick=()=>{mcqState={};store.set("mcq",mcqState);renderMCQ()};
+renderMCQ();
+let tpqAns=store.get("tpq",{});
+$("#tpq").innerHTML=TPQ.map((t,i)=>`<div class="card" style="display:grid;gap:10px"><p><span class="mono" style="color:var(--brass-ink)">TP${i+1}.</span> ${t[0]}</p><textarea id="tpq-${i}" placeholder="Your answer…">${esc(tpqAns[i]||"")}</textarea><div class="sec-actions"><button class="btn sm primary" data-fb="${i}">Get AI feedback</button><button class="btn sm ghost" data-hint="${i}">Hint</button></div><p class="expl" id="tpq-h-${i}" hidden>${t[1]}</p></div>`).join("");
+$("#tpq").addEventListener("input",e=>{const m=e.target.id.match(/^tpq-(\d+)$/);if(m){tpqAns[m[1]]=e.target.value;store.set("tpq",tpqAns)}});
+$("#tpq").addEventListener("click",e=>{const h=e.target.closest("[data-hint]");if(h){const p=$("#tpq-h-"+h.dataset.hint);p.hidden=!p.hidden;return}
+  const f=e.target.closest("[data-fb]");if(f){const i=+f.dataset.fb,a=$("#tpq-"+i).value.trim();
+   ask(a?`Give feedback on my answer to this chapter question. Score it out of 10, say what is strong, what is missing (link to the chapter's revision triggers, formula plans, Rupee Cost Averaging and reporting framework, citing sections, and check any calculation), and show a model answer outline.\n\nQuestion: ${TPQ[i][0]}\n\nMy answer: ${a}`:`Help me think through this question step by step without giving the full answer away: ${TPQ[i][0]}`)}});
+
+/* ================= AI LAYER ================= */
+let sample=null,aiState="pending";
+function setAI(s){aiState=s;$("#aiDot").className="dot"+(s==="on"?" on":s==="off"?" off":"");
+  $("#aiTxt").textContent=s==="on"?"AI tutor ready":s==="off"?"AI unavailable here · chapter-search mode":"Connecting AI tutor…"}
+(async()=>{try{if(window.claude&&window.claude.use){sample=await window.claude.use("sample")}}catch(e){sample=null}setAI(sample?"on":"off")})();
+setTimeout(()=>{if(aiState==="pending")setAI("off")},12000);
+const errCopy=c=>({not_granted:"The AI tutor wasn't allowed for this page. Chapter-search answers are shown instead.",rate_limited:"The AI tutor is busy. Wait a moment, then ask again.",cancelled:"Stopped."}[c]||"The AI tutor couldn't answer just now. Here is what the chapter says instead.");
+const MODES={explain:"Explain clearly, using the chapter's own case (Anuj's ₹12 lakh portfolio under CRVP, CRP, VRVP, VRP and RCA on the ₹100 → 125 → 100 → 80 → 100 path) where relevant, and work any numbers step by step.",socratic:"Teach Socratically: give a small hint, then ask the student one guiding question at a time instead of giving the full answer straight away.",simple:"Explain for a complete beginner, in plain everyday language, avoiding jargon or defining it.",exam:"Answer exam-style: crisp numbered points, key terms in bold, under 150 words."};
+const RULES=()=>`You are the AI Learning Companion for Chapter 10, "Portfolio Revision and Reporting", of the book "Wealth Management and Financial Planning Analytics". You tutor students and practising wealth managers.
+Rules:
+- Ground every answer in the CHAPTER NOTES below and name the section you draw on (e.g. "§10.3.2").
+- If a question goes beyond the chapter, say so briefly, then give careful general guidance labelled "Beyond the chapter".
+- Use ₹ and Indian digit grouping for any figures.
+- Keep answers focused (about 200 words unless asked for more). Use plain Markdown: **bold**, bullet lists, numbered lists. No tables, no headings.
+- This is education, not personalised financial advice.
+- Teaching style: ${MODES[$("input[name=mode]:checked").value]}
+
+CHAPTER NOTES:
+${KNOW}`;
+function md(t){
+  const lines=esc(t).split("\n");let out="",list=null;
+  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/^#{1,4}\s*/,"");
+  const close=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(const l of lines){let m;
+    if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+=`<li>${inline(m[1])}</li>`}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+=`<li>${inline(m[1])}</li>`}
+    else if(l.trim()===""){close()}
+    else{close();out+=`<p>${inline(l)}</p>`}}
+  close();return out}
+function search(q){const words=q.toLowerCase().match(/[a-z₹0-9]{3,}/g)||[];const stop=new Set(["what","the","and","how","does","for","with","this","that","why","are","explain","about","chapter","from","which","when","should","can","you","me","my","is"]);
+  const ws=words.filter(w=>!stop.has(w));if(!ws.length)return[];
+  return CHUNKS.map(c=>{const t=c.t.toLowerCase(),tt=c.sec.title.toLowerCase();let s=0;ws.forEach(w=>{if(t.includes(w))s+=1;if(tt.includes(w))s+=2});return{...c,s}}).filter(c=>c.s>0).sort((a,b)=>b.s-a.s).slice(0,3)}
+function searchAnswer(q,note){const r=search(q);
+  return (note?`<p class="src">${esc(note)}</p>`:"")+(r.length?`<p><b>From the chapter:</b></p>`+r.map(c=>`<p>${esc(c.t)}<br><span class="src">§${c.sec.num} ${esc(c.sec.title)} · <a href="#learn" data-jump="${c.sec.id}">open section</a></span></p>`).join(""):`<p>I couldn't find that in Chapter 10. Try terms like “drift”, “threshold”, “constant ratio”, “variable”, “rupee cost” or “report”.</p>`)}
+let turns=store.get("turns",[]),ctl=null,busy=false;
+const log=$("#log");
+function bubble(role,html){const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function renderLog(){log.innerHTML="";bubble("sys",`<p><b>Welcome.</b> I'm your Chapter 10 tutor. Ask why or when to revise, about a formula plan, Rupee Cost Averaging or report design, check a rebalancing calculation, or pick a suggestion. Use the <b>Explain</b> buttons in the chapter to send a section here.</p>`);
+  turns.forEach(t=>bubble(t.role==="user"?"me":"ai",t.role==="user"?`<p>${esc(t.content).replace(/\n/g,"<br>")}</p>`:md(t.content)))}
+renderLog();
+const SUGG=["Why does a 60/40 portfolio need revising after a rally?","Time-based or threshold-based rebalancing: which and when?","Walk me through Anuj's CRVP quarter by quarter","How does CRP differ from CRVP?","Why did VRVP beat VRP in Anuj's case?","How does Rupee Cost Averaging lower the average cost?","What should a client portfolio report contain?","Quiz me on the four formula plans"];
+$("#suggest").innerHTML=SUGG.map(s=>`<button class="chip">${s}</button>`).join("");
+$("#suggest").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)ask(c.textContent)});
+function ask(q){go("tutor");$("#q").value=q;send()}
+async function send(){
+  const q=$("#q").value.trim();if(!q||busy)return;$("#q").value="";
+  bubble("me",`<p>${esc(q).replace(/\n/g,"<br>")}</p>`);
+  if(!sample){bubble("ai",searchAnswer(q,"AI tutor isn't available in this view, so here are the closest passages from the chapter."));return}
+  busy=true;$("#send").disabled=true;$("#stop").hidden=false;
+  const b=bubble("ai",`<span class="thinking"><i></i><i></i><i></i></span>`);
+  const hist=turns.slice(-8);
+  const input=[{role:"user",content:RULES()+"\n\n---\nStudent: "+(hist.length?hist[0].content:q)},...hist.slice(1)];
+  if(hist.length)input.push({role:"user",content:q});
+  ctl=new AbortController();
+  try{
+    const {text}=await sample(input,{cache:false,signal:ctl.signal,onText:({text})=>{b.innerHTML=md(text);log.scrollTop=log.scrollHeight}});
+    b.innerHTML=md(text);
+    turns.push({role:"user",content:q},{role:"assistant",content:text});turns=turns.slice(-12);
+    if(turns[0]&&turns[0].role!=="user")turns.shift();
+    store.set("turns",turns);
+  }catch(e){
+    if(e&&e.code==="cancelled"&&e.text){b.innerHTML=md(e.text)+`<p class="src">Stopped.</p>`}
+    else{b.innerHTML=searchAnswer(q,errCopy(e&&e.code))}
+    if(e&&e.code==="not_granted"){sample=null;setAI("off")}
+  }finally{busy=false;$("#send").disabled=false;$("#stop").hidden=true}
+}
+$("#composer").addEventListener("submit",e=>{e.preventDefault();send()});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("#stop").onclick=()=>ctl&&ctl.abort();
+$("#clear").onclick=()=>{turns=[];store.set("turns",turns);renderLog()};
+async function aiQuiz(sec){
+  const box=$("#ai-quiz");
+  if(!sample){box.innerHTML=`<div class="card"><p>AI-generated questions need the AI tutor, which isn't available in this view. The chapter MCQs below still work.</p></div>`;return}
+  box.innerHTML=`<div class="card"><span class="thinking"><i></i><i></i><i></i></span> Writing a fresh question${sec?` on §${sec.num} ${esc(sec.title)}`:""}…</div>`;
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    const focus=sec?`Focus on section ${sec.num} "${sec.title}".`:"Pick any concept from the chapter, preferably an applied client scenario.";
+    const seed=Math.random().toString(36).slice(2,7);
+    const q=await sample.json(`Write ONE new multiple-choice question testing understanding of the chapter notes below. ${focus} Prefer applied scenarios about Indian investors, including short rebalancing calculations. It must differ from the chapter's own MCQs. Variation seed: ${seed}.
+Return JSON only: {"question": string, "options": [4 strings], "answer": index 0-3, "explanation": string under 60 words citing the section number}.
+
+CHAPTER NOTES:
+${KNOW}`,{cache:false,modelTier:"quick"});
+    if(!q||!Array.isArray(q.options)||q.options.length<2)throw{code:"bad"};
+    box.innerHTML=`<div class="card mcq" style="border-color:var(--brass)"><span class="tag" style="justify-self:start">AI-generated${sec?" · §"+esc(sec.num):""}</span><div class="q">${esc(q.question)}</div><div class="opts">${q.options.map((o,j)=>`<button class="opt" data-ai="${j}"><span class="l">${"abcd"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><p class="expl" hidden id="ai-ex">${esc(q.explanation||"")}</p><div class="sec-actions"><button class="btn sm" id="ai-next">Another question</button></div></div>`;
+    $$("[data-ai]",box).forEach(b=>b.onclick=()=>{$$("[data-ai]",box).forEach((x,j)=>{x.disabled=true;if(j===+q.answer)x.classList.add("right");else if(x===b)x.classList.add("wrong")});$("#ai-ex").hidden=false});
+    $("#ai-next").onclick=()=>aiQuiz(sec);
+  }catch(e){box.innerHTML=`<div class="card"><p>${e&&e.code==="rate_limited"?"The AI is busy. Try again in a moment.":"Couldn't generate a question just now."} The chapter MCQs below are ready.</p></div>`;if(e&&e.code==="not_granted"){sample=null;setAI("off")}}
+}
+$("#mcq-new").onclick=()=>aiQuiz(null);
+
+/* ================= ROUTER ================= */
+const VIEWS=["overview","learn","plans","arena","triggers","report","practice","tutor"];
+function go(v){if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);show(v)}
+function show(v){if(!VIEWS.includes(v))v="overview";
+  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
+  $$("#navLinks a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $(`#navLinks a[data-v="${v}"]`)?.scrollIntoView({block:"nearest",inline:"center"});
+  if(TOOLS.includes(v)){visited.add(v);store.set("visited",[...visited])}
+  updateProgress();
+  const navTop=$(".nav").getBoundingClientRect().top+scrollY;if(scrollY>navTop)scrollTo({top:navTop});
+  if(v==="tutor")setTimeout(()=>log.scrollTop=log.scrollHeight,0)}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"overview");
+
+/* ================= GUILLOCHÉ ================= */
+const cv=$("#guilloche"),cx=cv.getContext("2d");let W=0,H=0,ph=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function rose(x0,y0,R,r,d,col,lw,a,rot){cx.beginPath();const end=Math.PI*2*r/gcd(R,r)+0.01;for(let t=0;t<=end;t+=0.012){const x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t+rot),y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t+rot);t===0?cx.moveTo(x0+x*a,y0+y*a):cx.lineTo(x0+x*a,y0+y*a)}cx.strokeStyle=col;cx.lineWidth=lw;cx.stroke()}
+function draw(){cx.clearRect(0,0,W,H);const x0=W*(W<760?0.82:0.66),y0=H*0.5,s=Math.min(W,H*1.6)/520;
+  rose(x0,y0,94,38,54,"rgba(226,183,98,.28)",1,s*1.25,ph);
+  rose(x0,y0,88,28,48,"rgba(160,210,185,.18)",1,s*1.25,-ph*1.3);
+  rose(x0,y0,74,20,44,"rgba(226,183,98,.14)",.8,s*1.6,ph*.7);
+  for(let k=0;k<5;k++){cx.beginPath();for(let x=0;x<=W;x+=4){const y=H-18-k*7+Math.sin(x/38+ph*2+k)*4*Math.sin(x/170+k);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle=`rgba(226,183,98,${.08+k*.025})`;cx.lineWidth=.8;cx.stroke()}}
+function loop(){ph+=0.0016;draw();if(!document.hidden)requestAnimationFrame(loop)}
+size();draw();addEventListener("resize",()=>{size();draw()});
+if(!still){requestAnimationFrame(loop);document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestAnimationFrame(loop)})}
+updateProgress();
+})();
+</script>
+
